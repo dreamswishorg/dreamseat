@@ -15,8 +15,15 @@ void downloadFile({
 }) {}
 
 /// Stub function to trigger a binary file download.
+/// Doing nothing on mobile/desktop platforms.
 void downloadBytes({
   required List<int> bytes,
   required String fileName,
   required String mimeType,
 }) {}
+
+/// Web-only Google Identity Services ID token request.
+/// Returns null on non-web platforms.
+Future<({String idToken, String rawNonce})?> requestWebGoogleIdToken({
+  required String clientId,
+}) async => null;

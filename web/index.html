@@ -127,6 +127,105 @@
       .splash-logo, .splash-bar::after { animation: none; }
     }
   </style>
+  <!-- Google Identity Services (direct sign-in on savereats.com) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script type="text/javascript">
+    window.saverEatsGoogleSignIn = async function (clientId, onSuccess, onError) {
+      try {
+        if (!window.google || !window.google.accounts || !window.google.accounts.id) {
+          onError('gis_unavailable');
+          return;
+        }
+
+        // Generate cryptographic nonce (raw sent to Supabase, SHA-256 hex sent to Google)
+        var arr = new Uint8Array(16);
+        window.crypto.getRandomValues(arr);
+        var rawNonce = Array.from(arr, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        var digest = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(rawNonce));
+        var hashedNonce = Array.from(new Uint8Array(digest), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+
+        var finished = false;
+        function cleanupOverlay() {
+          var el = document.getElementById('savereats-gis-modal');
+          if (el) el.remove();
+        }
+
+        window.google.accounts.id.initialize({
+          client_id: clientId,
+          nonce: hashedNonce,
+          ux_mode: 'popup',
+          callback: function (resp) {
+            if (finished) return;
+            finished = true;
+            cleanupOverlay();
+            if (resp && resp.credential) {
+              onSuccess(resp.credential, rawNonce);
+            } else {
+              onError('No Google credential returned');
+            }
+          }
+        });
+
+        // Show clean branded modal hosting Google's official button so it works reliably
+        // in all browsers (including Safari/incognito where One Tap is suppressed).
+        cleanupOverlay();
+        var overlay = document.createElement('div');
+        overlay.id = 'savereats-gis-modal';
+        overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,0.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;font-family:"Plus Jakarta Sans",-apple-system,sans-serif;';
+
+        var card = document.createElement('div');
+        card.style.cssText = 'background:#fff;border-radius:20px;padding:28px 24px 24px;max-width:360px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,0.25);position:relative;';
+
+        var closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.textContent = '×';
+        closeBtn.setAttribute('aria-label', 'Close');
+        closeBtn.style.cssText = 'position:absolute;top:12px;right:14px;border:0;background:transparent;font-size:24px;line-height:1;color:#64748B;cursor:pointer;padding:4px 8px;';
+        closeBtn.onclick = function () {
+          if (!finished) {
+            finished = true;
+            cleanupOverlay();
+            onError('cancelled');
+          }
+        };
+
+        var title = document.createElement('div');
+        title.textContent = 'Continue to SaverEats';
+        title.style.cssText = 'font-size:18px;font-weight:800;color:#0F3D26;margin-bottom:6px;';
+
+        var sub = document.createElement('div');
+        sub.textContent = 'Click below to sign in securely with Google';
+        sub.style.cssText = 'font-size:13px;color:#64748B;margin-bottom:20px;';
+
+        var btnHost = document.createElement('div');
+        btnHost.style.cssText = 'display:flex;justify-content:center;min-height:44px;';
+
+        card.appendChild(closeBtn);
+        card.appendChild(title);
+        card.appendChild(sub);
+        card.appendChild(btnHost);
+        overlay.appendChild(card);
+        overlay.addEventListener('click', function (ev) {
+          if (ev.target === overlay && !finished) {
+            finished = true;
+            cleanupOverlay();
+            onError('cancelled');
+          }
+        });
+        document.body.appendChild(overlay);
+
+        window.google.accounts.id.renderButton(btnHost, {
+          theme: 'outline',
+          size: 'large',
+          shape: 'pill',
+          width: 280,
+          text: 'continue_with'
+        });
+      } catch (err) {
+        onError(String(err));
+      }
+    };
+  </script>
   <!-- Paystack Web SDK V2 & Interop for flutter_paystack_plus -->
   <script src="https://js.paystack.co/v2/inline.js" defer></script>
   <script type="text/javascript">

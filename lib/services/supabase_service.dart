@@ -9,6 +9,7 @@ import 'package:uuid/uuid.dart';
 import '../models/models.dart';
 import '../core/config.dart';
 import '../core/cache_manager.dart';
+import '../core/web_utils.dart';
 import 'notification_service.dart';
 
 /// Central Supabase service for the SaverEats app.
@@ -403,6 +404,33 @@ class SupabaseService {
   /// Triggers OAuth Sign-In (Google/Apple) using Supabase.
   Future<void> signInWithOAuth(OAuthProvider provider) async {
     try {
+      // On Web, use Google Identity Services directly on savereats.com so the
+      // Google Sign-In prompt displays "SaverEats" instead of supabase.co.
+      if (kIsWeb &&
+          provider == OAuthProvider.google &&
+          AppConfig.googleWebClientId.isNotEmpty) {
+        try {
+          final gis = await requestWebGoogleIdToken(
+            clientId: AppConfig.googleWebClientId,
+          );
+          if (gis != null) {
+            await _db.auth.signInWithIdToken(
+              provider: OAuthProvider.google,
+              idToken: gis.idToken,
+              nonce: gis.rawNonce,
+            );
+            return;
+          }
+          // User closed/cancelled the Google modal — do not redirect away.
+          return;
+        } catch (e) {
+          // If GIS script was blocked or unavailable, fall back to Supabase OAuth.
+          if (!e.toString().contains('gis_unavailable')) {
+            rethrow;
+          }
+        }
+      }
+
       final redirectUrl = kIsWeb
           ? Uri.base.origin
           : 'dreameats://login-callback';

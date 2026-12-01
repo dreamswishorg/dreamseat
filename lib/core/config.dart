@@ -36,6 +36,13 @@ class AppConfig {
     defaultValue: true,
   );
 
+  // ─── Google Sign-In (GIS / Native) ────────────────────────────────────────
+  /// Google OAuth Web Client ID for direct signInWithIdToken (shows SaverEats)
+  static const String googleWebClientId = String.fromEnvironment(
+    'GOOGLE_WEB_CLIENT_ID',
+    defaultValue: '698849280340-f5nfrp8b9spik3f7inh31a778fmtcn2d.apps.googleusercontent.com',
+  );
+
   // ─── Firebase ─────────────────────────────────────────────────────────────
   /// Firebase project ID (used for FCM via Edge Function)
   static const String firebaseProjectId = 'dreamseat-75ed1';
