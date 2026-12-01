@@ -443,7 +443,7 @@ class _BrandLockup extends StatelessWidget {
                   text: const TextSpan(
                     style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, letterSpacing: -0.5),
                     children: [
-                      TextSpan(text: 'DREAM', style: TextStyle(color: AppTheme.primaryGreen)),
+                      TextSpan(text: 'SAVER', style: TextStyle(color: AppTheme.primaryGreen)),
                       TextSpan(text: 'EATS', style: TextStyle(color: Color(0xFFFFB300))),
                     ],
                   ),
