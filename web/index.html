@@ -45,7 +45,7 @@
       padding: 0;
       overflow: hidden;
       overscroll-behavior: none;
-      background: transparent;
+      background: #0F3D26;
     }
 
     body {
@@ -128,7 +128,7 @@
     }
   </style>
   <!-- Paystack Web SDK V2 & Interop for flutter_paystack_plus -->
-  <script src="https://js.paystack.co/v2/inline.js"></script>
+  <script src="https://js.paystack.co/v2/inline.js" defer></script>
   <script type="text/javascript">
     function paystackPopUp(publicKey, email, amount, ref, plan, currency, onClosed, callback) {
       if (typeof PaystackPop === 'undefined') {
@@ -173,42 +173,30 @@
       handler.openIframe();
     }
   </script>
-  <script src="passkeys_bundle.js" type="text/javascript"></script>
+  <script src="passkeys_bundle.js" type="text/javascript" defer></script>
   <script type="text/javascript">
-    if (typeof PasskeyAuthenticator !== 'undefined') {
-      window.Passkeys = PasskeyAuthenticator;
+    window.addEventListener('DOMContentLoaded', function () {
+      if (typeof PasskeyAuthenticator !== 'undefined') {
+        window.Passkeys = PasskeyAuthenticator;
+      }
+    });
+
+    function dismissLoading() {
+      var loading = document.getElementById('loading');
+      if (loading && loading.dataset.dismissed !== '1') {
+        loading.dataset.dismissed = '1';
+        loading.style.opacity = '0';
+        setTimeout(function() { loading.remove(); }, 250);
+      }
     }
 
-    // Remove loading overlay when first frame is rendered
-    window.addEventListener('flutter-first-frame', function () {
-      var loading = document.getElementById('loading');
-      if (loading) {
-        loading.style.opacity = '0';
-        setTimeout(function() { loading.remove(); }, 300);
-      }
-    });
-
-    // Fallback: MutationObserver to remove loader when Flutter view elements are injected
-    document.addEventListener('DOMContentLoaded', function() {
-      var observer = new MutationObserver(function(mutations) {
-        if (document.querySelector('flutter-view') || document.querySelector('canvas')) {
-          var loading = document.getElementById('loading');
-          if (loading) {
-            loading.style.opacity = '0';
-            setTimeout(function() { loading.remove(); }, 300);
-          }
-          observer.disconnect();
-        }
-      });
-      if (document.body) {
-        observer.observe(document.body, { childList: true, subtree: true });
-      }
-    });
+    // Remove loading overlay only after Flutter has actually painted its first frame
+    window.addEventListener('flutter-first-frame', dismissLoading);
   </script>
 </head>
 <body>
   <div id="loading" role="status" aria-label="Loading SaverEats">
-    <img class="splash-logo" src="logo_wordmark.png?v=2" alt="SaverEats">
+    <img class="splash-logo" src="logo_wordmark.png?v=2" alt="SaverEats" width="220" height="57">
     <div class="splash-bar"></div>
   </div>
 

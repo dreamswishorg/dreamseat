@@ -61,6 +61,17 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
     _initSplash();
   }
 
+  bool _didPrecacheLogo = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_didPrecacheLogo) {
+      _didPrecacheLogo = true;
+      precacheImage(const AssetImage('assets/images/logo_wordmark.png'), context);
+    }
+  }
+
   Future<void> _initSplash() async {
     if (mounted) _controller.forward();
 
@@ -385,7 +396,9 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
                               child: Image.asset(
                                 'assets/images/logo_wordmark.png',
                                 width: 196,
+                                height: 51,
                                 fit: BoxFit.contain,
+                                gaplessPlayback: true,
                                 errorBuilder: (context, error, stackTrace) => const Icon(
                                   Icons.restaurant_rounded,
                                   size: 54,
