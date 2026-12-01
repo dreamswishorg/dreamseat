@@ -346,7 +346,7 @@ class _LoyaltyReferralScreenState extends ConsumerState<LoyaltyReferralScreen> w
                 SizedBox(width: AppSpace.md),
                 Expanded(
                   child: Text(
-                    'Earn 10 DreamPoints for every GHS 1.00 saved on rescued food packages!',
+                    'Earn 10 DreamPoints for every GHS 1.00 you spend. Points are added once you collect your order.',
                     style: TextStyle(color: AppTheme.pureWhite, fontSize: 13.5, fontWeight: FontWeight.w600, height: 1.35),
                   ),
                 ),
@@ -369,7 +369,7 @@ class _LoyaltyReferralScreenState extends ConsumerState<LoyaltyReferralScreen> w
             style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppTheme.charcoal, letterSpacing: -0.3),
           ),
           const SizedBox(height: AppSpace.lg),
-          _buildPerkRow(Icons.bolt_rounded, 'Fast Points Earning', '10 DreamPoints for every GHS 1.00 saved'),
+          _buildPerkRow(Icons.bolt_rounded, 'Fast Points Earning', '10 DreamPoints for every GHS 1.00 spent'),
           const SizedBox(height: AppSpace.md),
           _buildPerkRow(Icons.card_giftcard_rounded, 'Instant Food Vouchers', 'Redeem instant discounts at local restaurants'),
           const SizedBox(height: AppSpace.md),
@@ -560,7 +560,7 @@ class _LoyaltyReferralScreenState extends ConsumerState<LoyaltyReferralScreen> w
           ),
           SizedBox(height: AppSpace.sm),
           Text(
-            'Invite your friends to rescue surplus food with DreamEats. When they sign up with your code, they get 50 Dream Points + credit, and you earn 100 Dream Points!',
+            'Invite your friends to rescue surplus food with SaverEats. When they sign up with your code, they get 50 Dream Points + credit, and you earn 100 Dream Points!',
             textAlign: TextAlign.center,
             style: TextStyle(color: AppTheme.mintGreen, fontSize: 14.5, height: 1.5),
           ),
@@ -644,7 +644,7 @@ class _LoyaltyReferralScreenState extends ConsumerState<LoyaltyReferralScreen> w
                 icon: Icons.share_rounded,
                 onPressed: () {
                   Clipboard.setData(ClipboardData(
-                    text: 'Join DreamEats with my code $referralCode to get 50 Dream Points + discount on your first food rescue package!\nhttps://dreameats.app',
+                    text: 'Join SaverEats with my code $referralCode to get 50 Dream Points + discount on your first food rescue package!\nhttps://dreameats.app',
                   ));
                   AppToast.success(context, 'Invite message copied! Ready to paste in WhatsApp.');
                 },

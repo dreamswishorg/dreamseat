@@ -79,7 +79,7 @@ class _TabConfigState extends ConsumerState<TabConfig> {
                     children: [
                       _buildSliderTile(
                         title: "System Commission Rate",
-                        subtitle: "Percentage of the rescue price retained by DREAMEATS.",
+                        subtitle: "Percentage of the rescue price retained by SAVEREATS.",
                         value: state.commissionRate,
                         icon: Icons.account_balance_rounded,
                         trailingText: "${(state.commissionRate * 100).toStringAsFixed(1)}%",

@@ -1,5 +1,5 @@
 name: dreameats
-description: "DreamEats — Ghana's food rescue marketplace. Save surplus food from local merchants, prevent food waste, and get deals."
+description: "SaverEats — Ghana's food rescue marketplace. Save surplus food from local merchants, prevent food waste, and get deals."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev

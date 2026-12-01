@@ -46,7 +46,7 @@ class _TabBroadcastsState extends ConsumerState<TabBroadcasts> {
     },
     {
       'title': 'Scheduled Core Maintenance 🚨',
-      'message': 'DreamEats systems will undergo scheduled maintenance tonight at 02:00 UTC. Expected downtime is under 15 minutes.',
+      'message': 'SaverEats systems will undergo scheduled maintenance tonight at 02:00 UTC. Expected downtime is under 15 minutes.',
       'audience': 'all',
       'priority': 'urgent',
       'label': 'System Maintenance',
@@ -793,7 +793,7 @@ class _TabBroadcastsState extends ConsumerState<TabBroadcasts> {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      "DreamEats",
+                      "SaverEats",
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w900,

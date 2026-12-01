@@ -178,7 +178,7 @@ class AuthShell extends StatelessWidget {
         ),
         const SizedBox(width: AppSpace.md),
         Text(
-          'DreamEats',
+          'SaverEats',
           style: TextStyle(fontSize: textSize, fontWeight: FontWeight.w900, color: AppTheme.pureWhite, letterSpacing: -0.6),
         ),
       ],

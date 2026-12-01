@@ -438,7 +438,7 @@ class _HelpSupportScreenState extends ConsumerState<HelpSupportScreen> {
       scheme: 'mailto',
       path: AppConfig.supportEmail,
       query: _encodeQueryParameters(<String, String>{
-        'subject': 'DreamEats Support Request',
+        'subject': 'SaverEats Support Request',
       }),
     );
     try {

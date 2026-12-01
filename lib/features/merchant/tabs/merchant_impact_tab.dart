@@ -201,14 +201,14 @@ class MerchantImpactTab extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        business.isApproved ? 'Verified DreamEats Partner' : 'Approval Pending',
+                        business.isApproved ? 'Verified SaverEats Partner' : 'Approval Pending',
                         style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: AppTheme.charcoal),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         business.isApproved
-                            ? '${business.name} has been reviewed and approved to sell surplus food on DreamEats.'
-                            : 'Your shop is waiting for approval from the DreamEats team.',
+                            ? '${business.name} has been reviewed and approved to sell surplus food on SaverEats.'
+                            : 'Your shop is waiting for approval from the SaverEats team.',
                         style: const TextStyle(fontSize: 12.5, color: AppTheme.mutedGrey),
                       ),
                     ],

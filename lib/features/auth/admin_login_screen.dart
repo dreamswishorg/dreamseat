@@ -64,7 +64,7 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
     return AuthShell(
       eyebrow: 'Staff only',
       eyebrowIcon: Icons.admin_panel_settings_outlined,
-      headline: 'DreamEats Management',
+      headline: 'SaverEats Management',
       description: 'Centralized administration portal for Ghana operations.',
       showHeadlineOnCompact: false,
       child: Form(
@@ -77,7 +77,7 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
               child: Text('Admin Portal', style: Theme.of(context).textTheme.headlineLarge),
             ),
             const SizedBox(height: AppSpace.xs),
-            Text('Sign in to manage DreamEats', style: Theme.of(context).textTheme.bodyMedium),
+            Text('Sign in to manage SaverEats', style: Theme.of(context).textTheme.bodyMedium),
             const SizedBox(height: AppSpace.xxl),
             DsTextField(
               controller: _emailCtrl,

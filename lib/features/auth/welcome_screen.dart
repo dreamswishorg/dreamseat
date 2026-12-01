@@ -148,7 +148,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             ),
                             const SizedBox(width: AppSpace.sm),
                             const Text(
-                              'DREAMEATS',
+                              'SAVEREATS',
                               style: TextStyle(
                                 fontWeight: FontWeight.w800,
                                 fontSize: 16,

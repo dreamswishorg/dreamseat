@@ -7,7 +7,7 @@ import '../core/email_templates.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Handles Firebase Cloud Messaging registration, token management,
-/// and all incoming push notification routing for DreamEats.
+/// and all incoming push notification routing for SaverEats.
 class NotificationService {
   static final NotificationService _instance = NotificationService._internal();
   factory NotificationService() => _instance;
@@ -17,7 +17,7 @@ class NotificationService {
       FlutterLocalNotificationsPlugin();
 
   static const String _defaultChannelId = 'dreameats_default';
-  static const String _defaultChannelName = 'DreamEats Alerts';
+  static const String _defaultChannelName = 'SaverEats Alerts';
   static const String _defaultChannelDesc =
       'Order confirmations, deal alerts, and platform updates.';
 
@@ -470,7 +470,7 @@ class NotificationService {
   }) async {
     await sendEmail(
       to: email,
-      subject: '🌿 Welcome to DreamEats, $name!',
+      subject: '🌿 Welcome to SaverEats, $name!',
       html: EmailTemplates.welcome(name),
     );
   }

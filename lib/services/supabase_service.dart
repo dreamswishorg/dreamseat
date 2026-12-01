@@ -11,7 +11,7 @@ import '../core/config.dart';
 import '../core/cache_manager.dart';
 import 'notification_service.dart';
 
-/// Central Supabase service for the DreamEats app.
+/// Central Supabase service for the SaverEats app.
 ///
 /// Implements singleton pattern – obtain via `SupabaseService()`.
 /// All async methods surface meaningful exceptions; callers should handle
@@ -2089,7 +2089,7 @@ class SupabaseService {
         action: 'SYSTEM_READY',
         entityType: 'platform',
         entityId: 'CORE',
-        description: 'DreamEats operational cluster and live order WebSockets fully online.',
+        description: 'SaverEats operational cluster and live order WebSockets fully online.',
         metadata: {},
         createdAt: now.subtract(const Duration(minutes: 5)),
       ),
@@ -2421,52 +2421,19 @@ class SupabaseService {
     return channel;
   }
 
-  /// Verifies a referral code and applies rewards to both the referrer and the current user.
+  /// Applies a referral code. The database grants both sides' rewards (own account only).
   Future<bool> applyReferralCode(String code) async {
     final currentUid = _db.auth.currentUser?.id;
     if (currentUid == null) return false;
-    final normalizedCode = code.trim().toUpperCase();
     try {
       final result = await _db.rpc('apply_referral_code', params: {
-        'target_code': normalizedCode,
+        'target_code': code.trim().toUpperCase(),
         'user_id': currentUid,
       });
-      if (result as bool) {
-        // Ensure the individual also gets Dream Points if the database RPC didn't update it
-        try {
-          final myRow = await _db.from('profiles').select('dream_points').eq('id', currentUid).single();
-          final myPoints = (myRow['dream_points'] as num?)?.toInt() ?? 0;
-          await _db.from('profiles').update({'dream_points': myPoints + 50}).eq('id', currentUid);
-        } catch (_) {}
-        return true;
-      }
-      return false;
+      return result as bool;
     } catch (e) {
-      // Fallback if RPC is not created in Supabase
-      try {
-        final targetRows = await _db.from('profiles').select('id, dream_points').eq('referral_code', normalizedCode);
-        if (targetRows.isEmpty) return false;
-        final referrerId = targetRows.first['id'] as String;
-        if (referrerId == currentUid) return false;
-        final referrerPoints = (targetRows.first['dream_points'] as num?)?.toInt() ?? 0;
-
-        final myRow = await _db.from('profiles').select('referral_credit, dream_points').eq('id', currentUid).single();
-        final myCredit = (myRow['referral_credit'] as num?)?.toDouble() ?? 0.0;
-        final myPoints = (myRow['dream_points'] as num?)?.toInt() ?? 0;
-        if (myCredit > 0) return false;
-
-        // Reward referrer with 100 DreamPoints
-        await _db.from('profiles').update({'dream_points': referrerPoints + 100}).eq('id', referrerId);
-        // Reward individual who used referral with GHS 15 credit AND 50 DreamPoints
-        await _db.from('profiles').update({
-          'referral_credit': 15.0,
-          'dream_points': myPoints + 50,
-        }).eq('id', currentUid);
-        return true;
-      } catch (err) {
-        debugPrint('applyReferralCode REST fallback error: $err');
-        return false;
-      }
+      debugPrint('applyReferralCode failed: $e');
+      return false;
     }
   }
 
@@ -2481,17 +2448,8 @@ class SupabaseService {
       });
       return result as bool;
     } catch (e) {
-      // Fallback if RPC is not created in Supabase
-      try {
-        final profileRow = await _db.from('profiles').select('dream_points').eq('id', uid).single();
-        final currentPoints = (profileRow['dream_points'] as num?)?.toInt() ?? 0;
-        if (currentPoints < points) return false;
-        await _db.from('profiles').update({'dream_points': currentPoints - points}).eq('id', uid);
-        return true;
-      } catch (err) {
-        debugPrint('redeemPoints REST fallback error: $err');
-        return false;
-      }
+      debugPrint('redeemPoints failed: $e');
+      return false;
     }
   }
 
@@ -2544,31 +2502,8 @@ class SupabaseService {
     }
   }
 
-  /// Increments DreamPoints for a user.
-  Future<void> incrementDreamPoints(int points) async {
-    final uid = _db.auth.currentUser?.id;
-    if (uid == null) return;
-    try {
-      await _db.rpc('increment_dream_points', params: {
-        'user_id': uid,
-        'points_to_add': points,
-      });
-    } catch (e) {
-      // Fallback if RPC is not created in Supabase
-      try {
-        final profileRow = await _db.from('profiles').select('dream_points').eq('id', uid).single();
-        final currentPoints = (profileRow['dream_points'] as num?)?.toInt() ?? 0;
-        await _db.from('profiles').update({'dream_points': currentPoints + points}).eq('id', uid);
-      } catch (err) {
-        debugPrint('incrementDreamPoints REST fallback error: $err');
-      }
-    }
-  }
-
-  /// Awards DreamPoints for a review.
-  Future<void> awardReviewPoints() async {
-    await incrementDreamPoints(20);
-  }
+  // DreamPoints are granted only by the database (see supabase/server_side_points.sql):
+  // on collection of an order, on a review, and via referral codes.
 
   // ---------------------------------------------------------------------------
   // NOTIFICATIONS

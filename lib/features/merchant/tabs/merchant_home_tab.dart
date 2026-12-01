@@ -582,7 +582,7 @@ class _HeroButton extends StatelessWidget {
   Widget build(BuildContext context) => MPressable(
         onTap: onTap,
         child: Container(
-          height: 44,
+          height: 48,
           padding: const EdgeInsets.symmetric(horizontal: 16),
           decoration: BoxDecoration(
             color: soft ? Colors.white.withValues(alpha: 0.16) : Colors.white,
@@ -995,7 +995,7 @@ class _ImpactCard extends StatelessWidget {
             ),
             child: Text(
               'Payout figures are your order totals less the ${commissionPct.toStringAsFixed(0)}% platform commission. '
-              'Settlement timing is handled by the DreamEats finance team.',
+              'Settlement timing is handled by the SaverEats finance team.',
               style: const TextStyle(fontSize: 10.5, color: MK.inkSoft, height: 1.45, fontWeight: FontWeight.w600),
             ),
           ),

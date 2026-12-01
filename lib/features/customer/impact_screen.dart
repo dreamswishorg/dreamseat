@@ -8,7 +8,7 @@ import '../../core/theme.dart';
 import '../../core/ui_utils.dart';
 import '../../providers/app_state.dart';
 
-/// WhatsApp's own brand green — it has no equivalent in the DreamEats theme.
+/// WhatsApp's own brand green — it has no equivalent in the SaverEats theme.
 const Color _whatsappGreen = Color(0xFF25D366);
 
 /// Meals needed for each rescuer level.
@@ -236,7 +236,7 @@ class ImpactScreen extends ConsumerWidget {
                           const SizedBox(height: AppSpace.xxs),
                           Text(
                             appState.globalStats.mealsRescued > 0
-                                ? 'Together, the DreamEats community has rescued ${appState.globalStats.mealsRescued} meals so far.'
+                                ? 'Together, the SaverEats community has rescued ${appState.globalStats.mealsRescued} meals so far.'
                                 : 'Every rescue you make adds to the community total.',
                             style: const TextStyle(fontSize: 13, color: AppTheme.charcoal, height: 1.4),
                           ),
@@ -319,7 +319,7 @@ class ImpactScreen extends ConsumerWidget {
         : 'REF-${user?.id.shortId(6).toUpperCase() ?? "DREAM"}';
 
     final inviteMessage =
-        "🌱 I've rescued $mealsCount surplus meals and saved ${co2Kg.toStringAsFixed(1)}kg CO₂ on DreamEats Ghana! Join the movement and get 50 Dream Points + GH₵15 credit on your first meal rescue with my referral code: $referralCode\n\nhttps://dreameats.app";
+        "🌱 I've rescued $mealsCount surplus meals and saved ${co2Kg.toStringAsFixed(1)}kg CO₂ on SaverEats Ghana! Join the movement and get 50 Dream Points + GH₵15 credit on your first meal rescue with my referral code: $referralCode\n\nhttps://dreameats.app";
 
     showModalBottomSheet(
       context: context,

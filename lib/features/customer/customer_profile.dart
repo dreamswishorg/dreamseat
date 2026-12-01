@@ -196,7 +196,7 @@ class _CustomerProfileScreenState extends ConsumerState<CustomerProfileScreen> {
                   DsMenuTile(
                     icon: Icons.logout_rounded,
                     label: 'Log Out',
-                    subtitle: 'Sign out of your DreamEats account',
+                    subtitle: 'Sign out of your SaverEats account',
                     tone: DsTone.danger,
                     onTap: () => showModernLogoutConfirmDialog(
                       context,

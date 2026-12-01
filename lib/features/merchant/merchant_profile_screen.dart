@@ -403,7 +403,7 @@ class _MerchantProfileScreenState extends ConsumerState<MerchantProfileScreen> {
                 children: [
                   MSectionHeader(
                     title: 'Payout account',
-                    subtitle: 'Where DreamEats sends your earnings',
+                    subtitle: 'Where SaverEats sends your earnings',
                     icon: Icons.account_balance_wallet_outlined,
                     iconColor: MK.brandDeep,
                     trailing: MButton(
@@ -445,7 +445,7 @@ class _MerchantProfileScreenState extends ConsumerState<MerchantProfileScreen> {
                   MSectionHeader(
                     title: 'Compliance documents',
                     subtitle: business.isApproved
-                        ? 'Approved by the DreamEats team'
+                        ? 'Approved by the SaverEats team'
                         : 'Submitted documents are reviewed by our compliance team',
                     icon: Icons.verified_user_outlined,
                     iconColor: business.isApproved ? MK.brand : MK.amber,
@@ -519,7 +519,7 @@ class _MerchantProfileScreenState extends ConsumerState<MerchantProfileScreen> {
                   _LinkRow(
                     icon: Icons.help_outline_rounded,
                     label: 'Help & support',
-                    detail: 'Ask the DreamEats team',
+                    detail: 'Ask the SaverEats team',
                     onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HelpSupportScreen())),
                   ),
                   if (business.phone.isNotEmpty)
@@ -1093,7 +1093,7 @@ class _DocumentUploadState extends ConsumerState<_DocumentUpload> {
       );
 }
 
-/// Edits the account DreamEats pays the merchant's earnings into.
+/// Edits the account SaverEats pays the merchant's earnings into.
 class _PayoutAccountForm extends ConsumerStatefulWidget {
   final BusinessProfile business;
   const _PayoutAccountForm({required this.business});

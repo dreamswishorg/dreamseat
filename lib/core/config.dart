@@ -1,5 +1,5 @@
 /// Application configuration constants.
-/// Supabase and Paystack keys are embedded here for the DreamEats app.
+/// Supabase and Paystack keys are embedded here for the SaverEats app.
 class AppConfig {
   // ─── Supabase ─────────────────────────────────────────────────────────────
   /// Supabase project URL
@@ -41,7 +41,7 @@ class AppConfig {
   static const String firebaseProjectId = 'dreamseat-75ed1';
 
   // ─── App Info ─────────────────────────────────────────────────────────────
-  static const String appName = 'DreamEats';
+  static const String appName = 'SaverEats';
   static const String appVersion = '1.0.0';
   static const String supportEmail = 'support@winningedgeinvestment.com';
   static const String websiteUrl = 'https://dreameats.fly.dev';
@@ -52,7 +52,7 @@ class AppConfig {
 
   // ─── SMTP (used only in Edge Functions) ───────────────────────────────────
   // Configured purely via Supabase secrets:
-  // supabase secrets set SMTP_HOST=... SMTP_PORT=587 SMTP_USER=... SMTP_PASS=... SMTP_FROM_NAME=DreamEats
+  // supabase secrets set SMTP_HOST=... SMTP_PORT=587 SMTP_USER=... SMTP_PASS=... SMTP_FROM_NAME=SaverEats
 
   // ─── Feature Flags ────────────────────────────────────────────────────────
   static const bool enableRealtime = true;

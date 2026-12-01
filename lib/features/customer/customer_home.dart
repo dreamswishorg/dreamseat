@@ -198,7 +198,7 @@ class _CustomerHomeScreenState extends ConsumerState<CustomerHomeScreen> {
             ? buildCustomerAppBar(
                 context: context,
                 ref: ref,
-                title: Text('DREAMEATS',
+                title: Text('SAVEREATS',
                     style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,

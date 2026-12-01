@@ -631,7 +631,7 @@ class _TabSupportState extends ConsumerState<TabSupport> {
                   children: [
                     Flexible(
                       child: Text(
-                        isStaff ? "DreamEats Support" : senderName,
+                        isStaff ? "SaverEats Support" : senderName,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(

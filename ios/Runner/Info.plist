@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>DREAMEATS</string>
+	<string>SaverEats</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>DREAMEATS</string>
+	<string>SaverEats</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -40,17 +40,17 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>DreamEats uses the camera to scan QR codes for pickup verification.</string>
+	<string>SaverEats uses the camera to scan QR codes for pickup verification.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>DreamEats uses Face ID for quick and secure sign-in.</string>
+	<string>SaverEats uses Face ID for quick and secure sign-in.</string>
 	<key>NSLocationAlwaysUsageDescription</key>
-	<string>DreamEats needs your location to discover nearby food rescue deals and surplus meals.</string>
+	<string>SaverEats needs your location to discover nearby food rescue deals and surplus meals.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>DreamEats needs your location to discover nearby food rescue deals and surplus meals.</string>
+	<string>SaverEats needs your location to discover nearby food rescue deals and surplus meals.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>DreamEats needs permission to save images to your photo library.</string>
+	<string>SaverEats needs permission to save images to your photo library.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>DreamEats needs photo access to upload your profile picture.</string>
+	<string>SaverEats needs photo access to upload your profile picture.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

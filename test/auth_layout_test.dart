@@ -66,7 +66,7 @@ void main() {
 
     testWidgets('app lock renders at ${w}px', (tester) async {
       await _pump(tester, size, AppLockScreen(onUnlocked: () {}));
-      expect(find.text('DreamEats is Locked'), findsOneWidget);
+      expect(find.text('SaverEats is Locked'), findsOneWidget);
       expect(find.text('Log Out of Session'), findsOneWidget);
     });
 

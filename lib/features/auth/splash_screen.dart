@@ -117,7 +117,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
     if (settings.maintenanceMode) {
       _showBlockingScreen(
         title: 'Maintenance in Progress',
-        message: 'DreamEats is currently undergoing scheduled maintenance to improve our service. Please check back soon!',
+        message: 'SaverEats is currently undergoing scheduled maintenance to improve our service. Please check back soon!',
         icon: Icons.construction_rounded,
       );
       return;
@@ -126,7 +126,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
     if (_isUpdateRequired(AppConfig.appVersion, settings.minAppVersion)) {
       _showBlockingScreen(
         title: 'Update Required',
-        message: 'A new version of DreamEats is available with critical improvements. Please update to continue.',
+        message: 'A new version of SaverEats is available with critical improvements. Please update to continue.',
         icon: Icons.system_update_rounded,
         buttonText: 'Update Now',
         onButtonPressed: () {},
@@ -197,7 +197,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
     if (isBioEnabled) {
       final label = await BiometricService.getBiometricLabel();
       final authOk = await BiometricService.authenticate(
-        reason: 'Scan your $label to unlock DreamEats',
+        reason: 'Scan your $label to unlock SaverEats',
       );
       if (!mounted) return;
       if (!authOk) {
@@ -402,7 +402,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
 
                             // Clean Modern Typography
                             Text(
-                              'DREAMEATS',
+                              'SAVEREATS',
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w900,

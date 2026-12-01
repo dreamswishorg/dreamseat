@@ -372,6 +372,7 @@ Widget buildNotificationMenuAnchor(BuildContext context, WidgetRef ref, {Color? 
       final unreadCount = state.unreadNotificationCount;
       final effectiveIconColor = iconColor ?? textColor;
       return IconButton(
+        tooltip: unreadCount > 0 ? 'Notifications, $unreadCount unread' : 'Notifications',
         icon: unreadCount > 0
             ? Badge(
                 backgroundColor: AppTheme.errorRed,
@@ -734,7 +735,7 @@ void showModernLogoutConfirmDialog(BuildContext context, VoidCallback onConfirm)
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  "Are you sure you want to log out of your DreamEats account?",
+                  "Are you sure you want to log out of your SaverEats account?",
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 14,
@@ -858,7 +859,7 @@ void showModernDeleteAccountConfirmDialog(BuildContext context, WidgetRef ref) {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      "Are you sure you want to permanently delete your DreamEats account? This action cannot be reversed. All your orders, reward points, and profile information will be wiped immediately.",
+                      "Are you sure you want to permanently delete your SaverEats account? This action cannot be reversed. All your orders, reward points, and profile information will be wiped immediately.",
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 13.5,

@@ -905,13 +905,8 @@ class AppStateManager extends Notifier<AppState> {
       final savings = deal.originalPrice - deal.discountedPrice;
       final newCustomerStats = state.customerStats.addMeal(savings > 0 ? savings : 0, deal.discountedPrice);
       final newGlobalStats = state.globalStats.addMeal(savings > 0 ? savings : 0, deal.discountedPrice);
-      final pointsToAdd = (deal.discountedPrice * 10).round();
-      final newPoints = state.customerDreamPoints + pointsToAdd;
-
-      // Persist the points in the database
-      if (pointsToAdd > 0) {
-        await _supa.incrementDreamPoints(pointsToAdd);
-      }
+      // DreamPoints are granted by the database once the order is collected.
+      final newPoints = state.customerDreamPoints;
 
       final updatedDeals = state.deals.map((d) {
         if (d.id == deal.id && d.quantityRemaining > 0) {
@@ -1069,7 +1064,6 @@ class AppStateManager extends Notifier<AppState> {
     );
 
     // Award DreamPoints for Review
-    await _supa.awardReviewPoints();
 
     // Update local orders list to show it's now rated
     final updatedOrders = state.orders.map((o) {
@@ -1420,7 +1414,7 @@ class AppStateManager extends Notifier<AppState> {
           <h1>$title</h1>
           <p>$message</p>
           <p>Target Audience: ${audience.toUpperCase()}</p>
-          <a href="https://dreameats.app" class="button">Open DreamEats</a>
+          <a href="https://dreameats.app" class="button">Open SaverEats</a>
         ''');
 
         await _supa.sendGlobalEmail(

@@ -109,3 +109,20 @@ class CustomerStateForTest extends AppStateManager {
     );
   }
 }
+
+/// A signed-in super admin with the same sample data, for the admin console.
+class AdminStateForTest extends AppStateManager {
+  @override
+  AppState build() {
+    final base = CustomerStateForTest().build();
+    return base.copyWith(
+      currentUser: AppUser(
+        id: 'admin-1',
+        email: 'admin@dreameats.test',
+        name: 'Ama Admin',
+        role: 'super_admin',
+        createdAt: DateTime(2026),
+      ),
+    );
+  }
+}

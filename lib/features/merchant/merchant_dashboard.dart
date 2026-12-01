@@ -260,7 +260,7 @@ class _TopBar extends ConsumerWidget {
               builder: (ctx) => IconButton(
                 icon: const Icon(Icons.menu_rounded, color: MK.ink, size: 23),
                 tooltip: 'Open menu',
-                visualDensity: VisualDensity.compact,
+                visualDensity: VisualDensity.standard,
                 onPressed: () => Scaffold.of(ctx).openDrawer(),
               ),
             ),
@@ -388,7 +388,7 @@ class _TopBar extends ConsumerWidget {
             builder: (context, controller, child) => MPressable(
               onTap: () => controller.isOpen ? controller.close() : controller.open(),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
                 child: Row(
                   children: [
                     Container(
@@ -686,7 +686,7 @@ class _NoBusinessScreenState extends ConsumerState<_NoBusinessScreen> {
                   icon: Icons.storefront_outlined,
                   title: 'No shop linked yet',
                   message:
-                      'You are signed in, but DreamEats has not attached a business profile to this account yet.',
+                      'You are signed in, but SaverEats has not attached a business profile to this account yet.',
                   problem: true,
                 )
               : MFeedbackBlock(

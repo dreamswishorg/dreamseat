@@ -625,21 +625,33 @@ class _TabAnalyticsState extends ConsumerState<TabAnalytics> {
   Widget _miniChartTypeBtn(IconData icon, bool selected, VoidCallback onTap, String tooltip) {
     return Tooltip(
       message: tooltip,
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
-          decoration: BoxDecoration(
-            color: selected ? Colors.white : Colors.transparent,
-            borderRadius: BorderRadius.circular(6),
-            boxShadow: selected
-                ? [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 4)]
-                : [],
-          ),
-          child: Icon(
-            icon,
-            size: 15,
-            color: selected ? AppTheme.primaryGreen : AppTheme.mutedGrey,
+      child: Semantics(
+        button: true,
+        selected: selected,
+        label: tooltip,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          // Drawn small, but the tappable area is at least 48 dp.
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            child: Center(
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+                decoration: BoxDecoration(
+                  color: selected ? Colors.white : Colors.transparent,
+                  borderRadius: BorderRadius.circular(6),
+                  boxShadow: selected
+                      ? [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 4)]
+                      : [],
+                ),
+                child: Icon(
+                  icon,
+                  size: 15,
+                  color: selected ? AppTheme.primaryGreen : AppTheme.mutedGrey,
+                ),
+              ),
+            ),
           ),
         ),
       ),

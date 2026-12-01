@@ -149,7 +149,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
       }
 
       final result = await BiometricService.authenticateWithDetails(
-        reason: 'Scan your $_biometricLabel to sign in to DreamEats',
+        reason: 'Scan your $_biometricLabel to sign in to SaverEats',
       );
 
       // Handle outcomes distinctly
@@ -755,7 +755,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _formHeading('Create your account', 'Join DreamEats to rescue meals and enjoy up to 70% off.'),
+          _formHeading('Create your account', 'Join SaverEats to rescue meals and enjoy up to 70% off.'),
           const SizedBox(height: AppSpace.xl),
           Row(
             children: [
@@ -1149,7 +1149,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _formHeading('Create your account', 'Join DreamEats to rescue meals and enjoy up to 70% off.'),
+          _formHeading('Create your account', 'Join SaverEats to rescue meals and enjoy up to 70% off.'),
           const SizedBox(height: AppSpace.xl),
           DsStepProgress(step: _suStep, total: totalSteps, label: _registerStepLabel()),
           const SizedBox(height: AppSpace.xl),
@@ -1411,7 +1411,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
 
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // SHARED WIDGETS — thin wrappers over the DreamEats kit (core/ds_kit.dart)
+  // SHARED WIDGETS — thin wrappers over the SaverEats kit (core/ds_kit.dart)
   // ═══════════════════════════════════════════════════════════════════════════
 
   Widget _buildInputField({

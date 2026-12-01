@@ -125,7 +125,7 @@ class AdminSidebar extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text(
-                          "DreamEats",
+                          "SaverEats",
                           style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w900,
@@ -134,13 +134,17 @@ class AdminSidebar extends ConsumerWidget {
                         ),
                         Row(
                           children: [
-                            Text(
+                            Flexible(
+                              child: Text(
                               "Admin Console",
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w600,
                                 color: AppTheme.mutedGrey,
                               ),
+                            ),
                             ),
                             const SizedBox(width: 6),
                             Container(

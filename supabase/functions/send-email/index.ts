@@ -20,7 +20,7 @@ const CORS_HEADERS = {
 // Brevo (Sendinblue) or Resend API key — set via supabase secrets
 const BREVO_API_KEY = Deno.env.get("BREVO_API_KEY") ?? "";
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
-const FROM_NAME = Deno.env.get("SMTP_FROM_NAME") ?? "DreamEats";
+const FROM_NAME = Deno.env.get("SMTP_FROM_NAME") ?? "SaverEats";
 const FROM_EMAIL = Deno.env.get("SMTP_USER") ?? "support@winningedgeinvestment.com";
 
 serve(async (req) => {
@@ -164,18 +164,18 @@ function buildTemplate(template: string, data: Record<string, string>): string {
 <body>
   <div class="container">
     <div class="header">
-      <h1>🌿 Welcome to DreamEats!</h1>
+      <h1>🌿 Welcome to SaverEats!</h1>
       <p>Save Food. Save Money. Feed Dreams.</p>
     </div>
     <div class="body">
       <h2>Hey ${data.name ?? "there"} 👋</h2>
-      <p>Your DreamEats account is ready. Discover surplus meals from restaurants, bakeries, and farms across Ghana at up to <strong>70% off</strong>.</p>
+      <p>Your SaverEats account is ready. Discover surplus meals from restaurants, bakeries, and farms across Ghana at up to <strong>70% off</strong>.</p>
       <p>Every meal you rescue helps reduce food waste and supports local businesses.</p>
       <a href="https://dreameats.com.gh" class="cta">Start Exploring Deals →</a>
     </div>
     <div class="footer">
-      <p>DreamEats | Accra, Ghana</p>
-      <p>You're receiving this because you signed up at DreamEats.</p>
+      <p>SaverEats | Accra, Ghana</p>
+      <p>You're receiving this because you signed up at SaverEats.</p>
     </div>
   </div>
 </body>
@@ -221,7 +221,7 @@ function buildTemplate(template: string, data: Record<string, string>): string {
         <tr><td>Pickup Window</td><td>${data.pickupWindow ?? "Check with merchant"}</td></tr>
       </table>
     </div>
-    <div class="footer">DreamEats | Accra, Ghana</div>
+    <div class="footer">SaverEats | Accra, Ghana</div>
   </div>
 </body>
 </html>`;
@@ -261,7 +261,7 @@ function buildTemplate(template: string, data: Record<string, string>): string {
       </div>
       <p style="color:#555;font-size:14px;margin-top:20px;">Prepare the order for collection. Verify the customer's pickup code on arrival.</p>
     </div>
-    <div class="footer">DreamEats | Accra, Ghana</div>
+    <div class="footer">SaverEats | Accra, Ghana</div>
   </div>
 </body>
 </html>`;

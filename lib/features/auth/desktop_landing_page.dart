@@ -78,7 +78,7 @@ class _DesktopLandingPageState extends State<DesktopLandingPage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Contact DreamEats Team',
+                          'Contact SaverEats Team',
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w900,
@@ -107,7 +107,7 @@ class _DesktopLandingPageState extends State<DesktopLandingPage> {
                 detail: AppConfig.supportEmail,
                 buttonLabel: 'Email Team',
                 onAction: () async {
-                  final uri = Uri(scheme: 'mailto', path: AppConfig.supportEmail, query: 'subject=DreamEats%20Enquiry');
+                  final uri = Uri(scheme: 'mailto', path: AppConfig.supportEmail, query: 'subject=SaverEats%20Enquiry');
                   await launchUrl(uri);
                 },
                 onCopy: () {
@@ -311,7 +311,7 @@ class _DesktopLandingPageState extends State<DesktopLandingPage> {
         ),
         const SizedBox(width: 10),
         Text(
-          'DreamEats',
+          'SaverEats',
           style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: textColor, letterSpacing: -0.4),
         ),
       ],
@@ -554,7 +554,7 @@ class _DesktopLandingPageState extends State<DesktopLandingPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _sectionHeading(
-          'Why DreamEats',
+          'Why SaverEats',
           'Good for you, your neighbourhood and the planet',
         ),
         const SizedBox(height: 40),
@@ -735,7 +735,7 @@ class _DesktopLandingPageState extends State<DesktopLandingPage> {
               spacing: 12,
               runSpacing: 8,
               children: [
-                Text('© ${DateTime.now().year} DreamEats. All rights reserved.', style: TextStyle(fontSize: 13, color: muted)),
+                Text('© ${DateTime.now().year} SaverEats. All rights reserved.', style: TextStyle(fontSize: 13, color: muted)),
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [

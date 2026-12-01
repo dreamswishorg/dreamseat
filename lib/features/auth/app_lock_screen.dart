@@ -43,7 +43,7 @@ class _AppLockScreenState extends ConsumerState<AppLockScreen> {
     });
 
     final result = await BiometricService.authenticateWithDetails(
-      reason: 'Scan your $_biometricLabel to unlock DreamEats',
+      reason: 'Scan your $_biometricLabel to unlock SaverEats',
     );
 
     if (!mounted) return;
@@ -101,7 +101,7 @@ class _AppLockScreenState extends ConsumerState<AppLockScreen> {
                       Semantics(
                         header: true,
                         child: Text(
-                          'DreamEats is Locked',
+                          'SaverEats is Locked',
                           textAlign: TextAlign.center,
                           style: Theme.of(context).textTheme.headlineLarge,
                         ),

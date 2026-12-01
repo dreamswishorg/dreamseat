@@ -265,7 +265,7 @@ class _MapExploreScreenState extends ConsumerState<MapExploreScreen> {
                         ),
                         IconButton(
                           tooltip: isFavorite ? 'Remove from favourites' : 'Save to favourites',
-                          visualDensity: VisualDensity.compact,
+                          visualDensity: VisualDensity.standard,
                           onPressed: () => ref.read(appStateProvider.notifier).toggleFavorite(biz.id),
                           icon: Icon(
                             isFavorite ? Icons.favorite_rounded : Icons.favorite_border_rounded,
@@ -275,7 +275,7 @@ class _MapExploreScreenState extends ConsumerState<MapExploreScreen> {
                         ),
                         IconButton(
                           tooltip: 'Dismiss',
-                          visualDensity: VisualDensity.compact,
+                          visualDensity: VisualDensity.standard,
                           onPressed: () => setState(() => _selectedIndex = -1),
                           icon: const Icon(Icons.close_rounded, color: AppTheme.mutedGrey, size: 22),
                         ),

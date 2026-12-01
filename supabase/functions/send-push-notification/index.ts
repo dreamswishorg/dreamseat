@@ -241,7 +241,7 @@ serve(async (req) => {
         accessToken,
         payload.token,
         "🎉 You're Approved!",
-        "Your DreamEats merchant account has been approved. Start listing your surplus food now!",
+        "Your SaverEats merchant account has been approved. Start listing your surplus food now!",
         { type: "merchant_approved", screen: "merchant_listings" }
       );
     } else if (payload.type === "announcement" && payload.topic) {
@@ -249,7 +249,7 @@ serve(async (req) => {
       success = await sendToTopic(
         accessToken,
         payload.topic ?? "all_users",
-        payload.title ?? "📢 DreamEats Update",
+        payload.title ?? "📢 SaverEats Update",
         payload.body ?? "",
         { type: "announcement" }
       );

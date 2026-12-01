@@ -59,7 +59,7 @@ class MerchantExportService {
 
     // Title Row
     sheet.appendRow([
-      TextCellValue('DREAMEATS — ${dataset.title.toUpperCase()}'),
+      TextCellValue('SAVEREATS — ${dataset.title.toUpperCase()}'),
     ]);
     sheet.appendRow([
       TextCellValue('Merchant: ${dataset.merchantName} | Exported: ${DateFormat('yyyy-MM-dd HH:mm').format(DateTime.now())}'),
@@ -133,7 +133,7 @@ class MerchantExportService {
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
                       pw.Text(
-                        'DREAMEATS MERCHANT PORTAL',
+                        'SAVEREATS MERCHANT PORTAL',
                         style: pw.TextStyle(
                           color: PdfColors.white,
                           fontSize: 10,
@@ -256,7 +256,7 @@ class MerchantExportService {
                   style: pw.TextStyle(fontSize: 8, color: PdfColor.fromHex('#64748B')),
                 ),
                 pw.Text(
-                  'DreamEats Surplus Food Rescue Platform',
+                  'SaverEats Surplus Food Rescue Platform',
                   style: pw.TextStyle(fontSize: 8, color: PdfColor.fromHex('#64748B')),
                 ),
               ],
@@ -328,7 +328,7 @@ class MerchantExportService {
           await Share.shareXFiles(
             [XFile(file.path, mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')],
             subject: dataset.title,
-            text: '${dataset.title} from DreamEats',
+            text: '${dataset.title} from SaverEats',
           );
           if (context.mounted) MToast.ok(context, 'Excel report ready for sharing');
         }
@@ -366,7 +366,7 @@ class MerchantExportService {
           await Share.shareXFiles(
             [XFile(file.path, mimeType: 'text/csv')],
             subject: dataset.title,
-            text: '${dataset.title} from DreamEats',
+            text: '${dataset.title} from SaverEats',
           );
           if (context.mounted) MToast.ok(context, 'CSV data file ready for sharing');
         }

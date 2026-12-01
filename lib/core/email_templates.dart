@@ -26,16 +26,16 @@ class EmailTemplates {
 <body>
     <div class="container">
         <div class="header">
-            <img src="$_logoUrl" alt="DreamEats" height="40" style="margin-bottom: 10px;">
+            <img src="$_logoUrl" alt="SaverEats" height="40" style="margin-bottom: 10px;">
             <div style="color: #ffffff; font-weight: 800; font-size: 20px; letter-spacing: -0.5px;">DREAM<span style="opacity: 0.8">EATS</span></div>
         </div>
         <div class="content">
             $content
         </div>
         <div class="footer">
-            <p><strong>DreamEats Ghana</strong><br>Saving meals, saving the planet 🌿</p>
+            <p><strong>SaverEats Ghana</strong><br>Saving meals, saving the planet 🌿</p>
             <p>Accra, Ghana • <a href="https://dreameats.fly.dev" style="color: $_primaryColor; text-decoration: none;">Website</a></p>
-            <p style="opacity: 0.6; margin-top: 20px;">© 2024 DreamEats. All rights reserved.</p>
+            <p style="opacity: 0.6; margin-top: 20px;">© 2024 SaverEats. All rights reserved.</p>
         </div>
     </div>
 </body>
@@ -44,7 +44,7 @@ class EmailTemplates {
 
   static String welcome(String name) => base('''
     <h1>Welcome to the Green Movement, $name! 🌿</h1>
-    <p>We're thrilled to have you join DreamEats. You're now part of a community dedicated to reducing food waste while enjoying delicious meals at incredible prices.</p>
+    <p>We're thrilled to have you join SaverEats. You're now part of a community dedicated to reducing food waste while enjoying delicious meals at incredible prices.</p>
     <div class="card">
         <p><strong>What's next?</strong></p>
         <ul style="padding-left: 20px; margin: 0; font-size: 14px;">
@@ -112,7 +112,7 @@ class EmailTemplates {
 
   static String passwordReset(String link) => base('''
     <h1>Reset Your Password 🔐</h1>
-    <p>We received a request to reset your DreamEats password. No worries, it happens!</p>
+    <p>We received a request to reset your SaverEats password. No worries, it happens!</p>
     <p>Click the button below to choose a new password. This link will expire in 24 hours.</p>
     <a href="$link" class="button">Reset My Password</a>
     <p style="margin-top: 25px; font-size: 12px; color: #64748b;">If you didn't request this, you can safely ignore this email.</p>
@@ -120,14 +120,14 @@ class EmailTemplates {
 
   static String emailConfirmation(String link) => base('''
     <h1>Confirm Your Email 📧</h1>
-    <p>Thanks for signing up for DreamEats! Please verify your email address to activate your account and start rescuing meals.</p>
+    <p>Thanks for signing up for SaverEats! Please verify your email address to activate your account and start rescuing meals.</p>
     <a href="$link" class="button">Confirm My Email</a>
     <p style="margin-top: 25px; font-size: 12px; color: #64748b;">If you didn't create an account, you can ignore this email.</p>
 ''');
 
   static String merchantApproved(String merchantName) => base('''
     <h1>Welcome Aboard, $merchantName! 🎉</h1>
-    <p>Great news! Your merchant profile has been verified and approved by the DreamEats team.</p>
+    <p>Great news! Your merchant profile has been verified and approved by the SaverEats team.</p>
     <p>You can now start listing your surplus food and reaching hungry customers in Accra.</p>
     <div class="card">
         <p><strong>Merchant Checklist:</strong></p>
@@ -147,7 +147,7 @@ class EmailTemplates {
         <p><strong>Resolution:</strong></p>
         <p>$resolution</p>
     </div>
-    <p>Thank you for your patience as we work to keep DreamEats fair for everyone.</p>
+    <p>Thank you for your patience as we work to keep SaverEats fair for everyone.</p>
     <a href="https://dreameats.app/support" class="button">View Ticket Details</a>
 ''');
 }

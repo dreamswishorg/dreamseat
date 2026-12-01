@@ -234,7 +234,7 @@ class _DreamEatsAppState extends ConsumerState<DreamEatsApp> with WidgetsBinding
 
     if (settings.maintenanceMode) {
       return MaterialApp(
-        title: 'DREAMEATS',
+        title: 'SaverEats',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme,
         darkTheme: AppTheme.lightTheme,
@@ -245,7 +245,7 @@ class _DreamEatsAppState extends ConsumerState<DreamEatsApp> with WidgetsBinding
     }
 
     return MaterialApp(
-      title: 'DREAMEATS',
+      title: 'SaverEats',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.lightTheme,
@@ -279,7 +279,7 @@ class MaintenanceScreen extends StatelessWidget {
               const Text("System Optimization", style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: AppTheme.charcoal, letterSpacing: -0.5)),
               const SizedBox(height: 12),
               const Text(
-                "DREAMEATS is currently undergoing scheduled maintenance to improve our rescue engine. We'll be back online in Accra shortly.",
+                "SAVEREATS is currently undergoing scheduled maintenance to improve our rescue engine. We'll be back online in Accra shortly.",
                 textAlign: TextAlign.center,
                 style: TextStyle(color: AppTheme.mutedGrey, height: 1.5, fontSize: 14),
               ),

@@ -133,12 +133,12 @@ class TermsOfServiceScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 16),
                       Text(
-                        "DreamEats Marketplace Terms",
+                        "SaverEats Marketplace Terms",
                         style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: primaryText, letterSpacing: -0.8),
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        "Please read these terms carefully before creating an account or reserving surplus food bags on DreamEats.",
+                        "Please read these terms carefully before creating an account or reserving surplus food bags on SaverEats.",
                         style: TextStyle(fontSize: 14.5, color: secondaryText, height: 1.5),
                       ),
                       const SizedBox(height: 20),
@@ -186,7 +186,7 @@ class TermsOfServiceScreen extends StatelessWidget {
                 _buildLegalCard(
                   number: "01",
                   title: "Acceptance & Platform Role",
-                  body: "By creating an account or using DreamEats, you form a legally binding agreement under the laws of Ghana. DreamEats operates as a technology marketplace connecting consumers with licensed restaurants, bakeries, hotels, and grocery vendors offering quality surplus food at discounted rates.",
+                  body: "By creating an account or using SaverEats, you form a legally binding agreement under the laws of Ghana. SaverEats operates as a technology marketplace connecting consumers with licensed restaurants, bakeries, hotels, and grocery vendors offering quality surplus food at discounted rates.",
                   isDark: isDark,
                   borderColor: borderColor,
                   primaryText: primaryText,
@@ -231,7 +231,7 @@ class TermsOfServiceScreen extends StatelessWidget {
                 _buildLegalCard(
                   number: "06",
                   title: "Prohibited Actions & Account Termination",
-                  body: "Users may not resell collected meals, duplicate QR redemption codes, harass store personnel, or abuse promotional credits. DreamEats reserves the right to suspend accounts engaged in fraudulent or abusive behavior immediately.",
+                  body: "Users may not resell collected meals, duplicate QR redemption codes, harass store personnel, or abuse promotional credits. SaverEats reserves the right to suspend accounts engaged in fraudulent or abusive behavior immediately.",
                   isDark: isDark,
                   borderColor: borderColor,
                   primaryText: primaryText,
@@ -391,7 +391,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 16),
                       Text(
-                        "DreamEats Privacy Policy",
+                        "SaverEats Privacy Policy",
                         style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: primaryText, letterSpacing: -0.8),
                       ),
                       const SizedBox(height: 8),
@@ -462,7 +462,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                 _buildLegalCard(
                   number: "03",
                   title: "Payment Security & Financial Tokens",
-                  body: "Payments via Mobile Money (MTN, Telecel, AT) or payment cards are processed through PCI-DSS Level 1 certified partners (Paystack). DreamEats never stores your confidential MoMo PIN, bank passwords, or CVV codes on our servers.",
+                  body: "Payments via Mobile Money (MTN, Telecel, AT) or payment cards are processed through PCI-DSS Level 1 certified partners (Paystack). SaverEats never stores your confidential MoMo PIN, bank passwords, or CVV codes on our servers.",
                   isDark: isDark,
                   borderColor: borderColor,
                   primaryText: primaryText,

@@ -264,7 +264,7 @@ class _MerchantVerifyTabState extends ConsumerState<MerchantVerifyTab> {
                         onTap: () => setState(() => _mobileTab = 0),
                         child: AnimatedContainer(
                           duration: const Duration(milliseconds: 180),
-                          padding: const EdgeInsets.symmetric(vertical: 9),
+                          padding: const EdgeInsets.symmetric(vertical: 15),
                           decoration: BoxDecoration(
                             color: _mobileTab == 0 ? Colors.white : Colors.transparent,
                             borderRadius: BorderRadius.circular(10),
@@ -286,7 +286,7 @@ class _MerchantVerifyTabState extends ConsumerState<MerchantVerifyTab> {
                         onTap: () => setState(() => _mobileTab = 1),
                         child: AnimatedContainer(
                           duration: const Duration(milliseconds: 180),
-                          padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 4),
+                          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 4),
                           decoration: BoxDecoration(
                             color: _mobileTab == 1 ? Colors.white : Colors.transparent,
                             borderRadius: BorderRadius.circular(10),

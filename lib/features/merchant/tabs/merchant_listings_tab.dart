@@ -623,7 +623,7 @@ class _MerchantListingsTabState extends ConsumerState<MerchantListingsTab> {
                               tooltip: 'Cards View',
                               onPressed: () =>
                                   setState(() => _isTableView = false),
-                              visualDensity: VisualDensity.compact,
+                              visualDensity: VisualDensity.standard,
                             ),
                             Container(
                               width: 1,
@@ -641,7 +641,7 @@ class _MerchantListingsTabState extends ConsumerState<MerchantListingsTab> {
                               tooltip: 'Table View',
                               onPressed: () =>
                                   setState(() => _isTableView = true),
-                              visualDensity: VisualDensity.compact,
+                              visualDensity: VisualDensity.standard,
                             ),
                           ],
                         ),
@@ -1038,7 +1038,7 @@ class _MerchantListingsTabState extends ConsumerState<MerchantListingsTab> {
                             Icons.remove_circle_outline_rounded,
                             size: 16,
                           ),
-                          visualDensity: VisualDensity.compact,
+                          visualDensity: VisualDensity.standard,
                           color: MerchantTheme.textMuted,
                           onPressed: () => _quickStockAdjust(deal, -1),
                         ),
@@ -1055,7 +1055,7 @@ class _MerchantListingsTabState extends ConsumerState<MerchantListingsTab> {
                             Icons.add_circle_outline_rounded,
                             size: 16,
                           ),
-                          visualDensity: VisualDensity.compact,
+                          visualDensity: VisualDensity.standard,
                           color: MerchantTheme.brandGreen,
                           onPressed: () => _quickStockAdjust(deal, 1),
                         ),
@@ -1464,15 +1464,20 @@ class _HeroIconButton extends StatelessWidget {
     message: tooltip,
     child: MPressable(
       onTap: onTap,
-      child: Container(
-        width: 38,
-        height: 38,
-        decoration: BoxDecoration(
-          color: filled ? Colors.white : Colors.white.withValues(alpha: 0.14),
-          borderRadius: BorderRadius.circular(MK.rSm),
-          border: filled ? null : Border.all(color: Colors.white38),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+        child: Center(
+          child: Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+              color: filled ? Colors.white : Colors.white.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(MK.rSm),
+              border: filled ? null : Border.all(color: Colors.white38),
+            ),
+            child: Icon(icon, size: 19, color: filled ? MK.brand : Colors.white),
+          ),
         ),
-        child: Icon(icon, size: 19, color: filled ? MK.brand : Colors.white),
       ),
     ),
   );
@@ -1809,20 +1814,23 @@ class _ListingCard extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    InkWell(
-                      onTap: () => onQuickAdjust(-1),
-                      borderRadius: const BorderRadius.horizontal(
-                        left: Radius.circular(10),
-                      ),
-                      child: const Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 7,
-                          vertical: 4,
+                    Semantics(
+                      button: true,
+                      label: 'Decrease stock',
+                      child: InkWell(
+                        onTap: () => onQuickAdjust(-1),
+                        borderRadius: const BorderRadius.horizontal(
+                          left: Radius.circular(10),
                         ),
-                        child: Icon(
-                          Icons.remove_rounded,
-                          size: 15,
-                          color: MerchantTheme.textMuted,
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                          child: Center(
+                            child: Icon(
+                              Icons.remove_rounded,
+                              size: 17,
+                              color: MerchantTheme.textMuted,
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -1837,20 +1845,23 @@ class _ListingCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    InkWell(
-                      onTap: () => onQuickAdjust(1),
-                      borderRadius: const BorderRadius.horizontal(
-                        right: Radius.circular(10),
-                      ),
-                      child: const Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 7,
-                          vertical: 4,
+                    Semantics(
+                      button: true,
+                      label: 'Increase stock',
+                      child: InkWell(
+                        onTap: () => onQuickAdjust(1),
+                        borderRadius: const BorderRadius.horizontal(
+                          right: Radius.circular(10),
                         ),
-                        child: Icon(
-                          Icons.add_rounded,
-                          size: 15,
-                          color: MerchantTheme.brandGreen,
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                          child: Center(
+                            child: Icon(
+                              Icons.add_rounded,
+                              size: 17,
+                              color: MerchantTheme.brandGreen,
+                            ),
+                          ),
                         ),
                       ),
                     ),

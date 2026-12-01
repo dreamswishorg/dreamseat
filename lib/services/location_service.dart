@@ -112,7 +112,7 @@ class LocationService {
         'https://nominatim.openstreetmap.org/reverse?lat=${position.latitude}&lon=${position.longitude}&format=json&addressdetails=1',
       );
       final response = await http.get(url, headers: {
-        'User-Agent': 'DreamsEatsApp/1.0 (support@dreamseatapp.com)',
+        'User-Agent': 'SaverEatsApp/1.0 (support@winningedgeinvestment.com)',
       }).timeout(const Duration(seconds: 4));
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -166,7 +166,7 @@ class LocationService {
         'https://nominatim.openstreetmap.org/search?q=${Uri.encodeComponent(address)}&format=json&limit=1&countrycodes=gh',
       );
       final response = await http.get(url, headers: {
-        'User-Agent': 'DreamsEatsApp/1.0 (support@dreamseatapp.com)',
+        'User-Agent': 'SaverEatsApp/1.0 (support@winningedgeinvestment.com)',
       }).timeout(const Duration(seconds: 4));
       if (response.statusCode == 200) {
         final List<dynamic> data = json.decode(response.body);
@@ -202,7 +202,7 @@ class LocationService {
         'https://nominatim.openstreetmap.org/search?q=${Uri.encodeComponent(query)}&format=json&limit=6&addressdetails=1&countrycodes=gh',
       );
       final response = await http.get(url, headers: {
-        'User-Agent': 'DreamsEatsApp/1.0 (support@dreamseatapp.com)',
+        'User-Agent': 'SaverEatsApp/1.0 (support@winningedgeinvestment.com)',
       }).timeout(const Duration(seconds: 4));
       if (response.statusCode == 200) {
         final List<dynamic> data = json.decode(response.body);

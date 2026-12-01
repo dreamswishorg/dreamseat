@@ -560,7 +560,7 @@ class MChipRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 40,
+      height: 48,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -836,7 +836,7 @@ class MButton extends StatelessWidget {
     this.kind = MKind.primary,
     this.expanded = false,
     this.loading = false,
-    this.height = 46,
+    this.height = 48,
   });
 
   Color get _fg => switch (kind) {
@@ -862,9 +862,16 @@ class MButton extends StatelessWidget {
       MKind.primary => Colors.transparent,
     };
 
+    // The drawn button keeps its [height]; the tappable area is at least 48 dp.
     return MPressable(
       onTap: enabled ? onPressed : null,
-      child: AnimatedContainer(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Align(
+          alignment: Alignment.center,
+          widthFactor: 1,
+          heightFactor: 1,
+          child: AnimatedContainer(
         duration: const Duration(milliseconds: 160),
         height: height,
         width: expanded ? double.infinity : null,
@@ -899,6 +906,8 @@ class MButton extends StatelessWidget {
                   ],
                 ),
               ),
+          ),
+        ),
       ),
     );
   }
@@ -923,20 +932,31 @@ class MIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // The drawn button keeps its [size]; the tappable area is at least 48 dp.
     final btn = MPressable(
       onTap: onPressed,
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.09),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: color.withValues(alpha: 0.2)),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+        child: Center(
+          child: Container(
+            width: size,
+            height: size,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.09),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: color.withValues(alpha: 0.2)),
+            ),
+            child: Icon(icon, size: size * 0.46, color: color),
+          ),
         ),
-        child: Icon(icon, size: size * 0.46, color: color),
       ),
     );
-    return tooltip == null ? btn : Tooltip(message: tooltip!, child: btn);
+    return Semantics(
+      button: true,
+      label: tooltip,
+      excludeSemantics: tooltip != null,
+      child: tooltip == null ? btn : Tooltip(message: tooltip!, child: btn),
+    );
   }
 }
 
@@ -1484,7 +1504,7 @@ class MSearchField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        height: 46,
+        height: 50,
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(MK.rSm),
