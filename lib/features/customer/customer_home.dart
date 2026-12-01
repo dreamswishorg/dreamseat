@@ -198,11 +198,18 @@ class _CustomerHomeScreenState extends ConsumerState<CustomerHomeScreen> {
             ? buildCustomerAppBar(
                 context: context,
                 ref: ref,
-                title: Text('SAVEREATS',
-                    style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: primaryText)),
+                title: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Image.asset(
+                    'assets/images/logo_wordmark.png',
+                    height: 26,
+                    fit: BoxFit.contain,
+                  ),
+                ),
               )
             : null,
         body: const HomeShimmer(),

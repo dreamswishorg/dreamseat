@@ -312,23 +312,17 @@ class _CustomerNavigationState extends ConsumerState<CustomerNavigation> {
   }
 
   Widget _buildSideNavBrand() {
-    return Row(
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: Image.asset('assets/images/logo.jpg', height: 32, width: 32, fit: BoxFit.cover),
-        ),
-        const SizedBox(width: 10),
-        RichText(
-          text: const TextSpan(
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, letterSpacing: -0.5),
-            children: [
-              TextSpan(text: 'SAVER', style: TextStyle(color: AppTheme.primaryGreen)),
-              TextSpan(text: 'EATS', style: TextStyle(color: AppTheme.warningOrange)),
-            ],
-          ),
-        ),
-      ],
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Image.asset(
+        'assets/images/logo_wordmark.png',
+        height: 30,
+        fit: BoxFit.contain,
+      ),
     );
   }
 }

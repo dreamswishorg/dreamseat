@@ -39,9 +39,13 @@ class AdminHeader extends ConsumerWidget {
             child: Row(
               children: [
                 // Logo
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: Image.asset('assets/images/logo.jpg', height: 28, width: 28, fit: BoxFit.cover),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Image.asset('assets/images/logo_wordmark.png', height: 24, fit: BoxFit.contain),
                 ),
                 const SizedBox(width: 12),
                 // Role tag

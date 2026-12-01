@@ -431,33 +431,30 @@ class _BrandLockup extends StatelessWidget {
   const _BrandLockup();
 
   @override
-  Widget build(BuildContext context) => Row(
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          const _BrandMark(size: 34),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                RichText(
-                  text: const TextSpan(
-                    style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, letterSpacing: -0.5),
-                    children: [
-                      TextSpan(text: 'SAVER', style: TextStyle(color: AppTheme.primaryGreen)),
-                      TextSpan(text: 'EATS', style: TextStyle(color: Color(0xFFFFB300))),
-                    ],
-                  ),
-                ),
-                const Text(
-                  'Merchant Portal',
-                  style: TextStyle(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w600,
-                    color: AppTheme.mutedGrey,
-                    letterSpacing: 0.2,
-                  ),
-                ),
-              ],
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Image.asset(
+              'assets/images/logo_wordmark.png',
+              height: 26,
+              fit: BoxFit.contain,
+            ),
+          ),
+          const SizedBox(height: 4),
+          const Text(
+            'Merchant Portal',
+            style: TextStyle(
+              fontSize: 10.5,
+              fontWeight: FontWeight.w600,
+              color: AppTheme.mutedGrey,
+              letterSpacing: 0.2,
             ),
           ),
         ],

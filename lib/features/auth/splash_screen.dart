@@ -362,14 +362,13 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            // Beautiful balanced White & Green Logo Container
+                            // Rectangular Wordmark Logo Card
                             Container(
-                              width: 92,
-                              height: 92,
+                              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
                               decoration: BoxDecoration(
-                                shape: BoxShape.circle,
+                                borderRadius: BorderRadius.circular(18),
                                 color: Colors.white,
-                                border: Border.all(color: AppTheme.limeAccent, width: 3),
+                                border: Border.all(color: AppTheme.limeAccent, width: 2.5),
                                 boxShadow: [
                                   BoxShadow(
                                     color: Colors.black.withValues(alpha: 0.30),
@@ -383,34 +382,18 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
                                   ),
                                 ],
                               ),
-                              child: Padding(
-                                padding: const EdgeInsets.all(6.0),
-                                child: ClipOval(
-                                  child: Image.asset(
-                                    'assets/images/logo.jpg',
-                                    fit: BoxFit.cover,
-                                    errorBuilder: (context, error, stackTrace) => const Icon(
-                                      Icons.restaurant_rounded,
-                                      size: 54,
-                                      color: AppTheme.primaryGreen,
-                                    ),
-                                  ),
+                              child: Image.asset(
+                                'assets/images/logo_wordmark.png',
+                                width: 196,
+                                fit: BoxFit.contain,
+                                errorBuilder: (context, error, stackTrace) => const Icon(
+                                  Icons.restaurant_rounded,
+                                  size: 54,
+                                  color: AppTheme.primaryGreen,
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 24),
-
-                            // Clean Modern Typography
-                            Text(
-                              'SAVEREATS',
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w900,
-                                color: Colors.white,
-                                letterSpacing: 5,
-                              ),
-                            ),
-                            const SizedBox(height: 8),
+                            const SizedBox(height: 20),
 
                             // Green Accent Divider
                             Container(

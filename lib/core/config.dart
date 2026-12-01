@@ -43,7 +43,7 @@ class AppConfig {
   // ─── App Info ─────────────────────────────────────────────────────────────
   static const String appName = 'SaverEats';
   static const String appVersion = '1.0.0';
-  static const String supportEmail = 'support@winningedgeinvestment.com';
+  static const String supportEmail = 'support@savereats.com';
   static const String websiteUrl = 'https://dreameats.fly.dev';
   static const String privacyPolicyUrl = 'https://dreameats.fly.dev/privacy.html';
   static const String termsOfServiceUrl = 'https://dreameats.fly.dev/terms.html';

@@ -128,35 +128,19 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
-                          children: [
-                            Container(
-                              width: 36,
-                              height: 36,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(color: AppTheme.primaryGreen, width: 1.5),
-                              ),
-                              child: ClipOval(
-                                child: Image.asset(
-                                  'assets/images/logo.jpg',
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (_, _, _) =>
-                                      const Icon(Icons.restaurant, size: 18, color: AppTheme.primaryGreen),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: AppSpace.sm),
-                            const Text(
-                              'SAVEREATS',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w800,
-                                fontSize: 16,
-                                color: AppTheme.deepGreen,
-                                letterSpacing: 1.2,
-                              ),
-                            ),
-                          ],
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Image.asset(
+                            'assets/images/logo_wordmark.png',
+                            height: 28,
+                            fit: BoxFit.contain,
+                            errorBuilder: (_, _, _) =>
+                                const Icon(Icons.restaurant, size: 18, color: AppTheme.primaryGreen),
+                          ),
                         ),
                         AnimatedOpacity(
                           duration: AppMotion.base,

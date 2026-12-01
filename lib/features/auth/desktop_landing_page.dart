@@ -296,25 +296,18 @@ class _DesktopLandingPageState extends State<DesktopLandingPage> {
   }
 
   Widget _brand({Color textColor = _ink}) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: Image.asset(
-            'assets/images/logo.jpg',
-            width: 32,
-            height: 32,
-            fit: BoxFit.cover,
-            errorBuilder: (_, _, _) => const Icon(Icons.restaurant, size: 22, color: AppTheme.primaryGreen),
-          ),
-        ),
-        const SizedBox(width: 10),
-        Text(
-          'SaverEats',
-          style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: textColor, letterSpacing: -0.4),
-        ),
-      ],
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: AppTheme.pureWhite,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Image.asset(
+        'assets/images/logo_wordmark.png',
+        height: 28,
+        fit: BoxFit.contain,
+        errorBuilder: (_, _, _) => const Icon(Icons.restaurant, size: 22, color: AppTheme.primaryGreen),
+      ),
     );
   }
 

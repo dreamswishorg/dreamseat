@@ -165,23 +165,18 @@ class AuthShell extends StatelessWidget {
   }
 
   Widget _brandMark({required double size, required double textSize}) {
-    return Row(
-      children: [
-        Container(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(color: AppTheme.pureWhite, borderRadius: AppRadius.rSm),
-          child: ClipRRect(
-            borderRadius: AppRadius.rSm,
-            child: Image.asset('assets/images/logo.jpg', fit: BoxFit.cover, excludeFromSemantics: true),
-          ),
-        ),
-        const SizedBox(width: AppSpace.md),
-        Text(
-          'SaverEats',
-          style: TextStyle(fontSize: textSize, fontWeight: FontWeight.w900, color: AppTheme.pureWhite, letterSpacing: -0.6),
-        ),
-      ],
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: AppTheme.pureWhite,
+        borderRadius: AppRadius.rSm,
+      ),
+      child: Image.asset(
+        'assets/images/logo_wordmark.png',
+        height: size * 0.78,
+        fit: BoxFit.contain,
+        excludeFromSemantics: true,
+      ),
     );
   }
 
