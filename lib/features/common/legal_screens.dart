@@ -638,7 +638,7 @@ Widget _buildLegalContactCard(
             ),
             OutlinedButton.icon(
               icon: const Icon(Icons.phone_outlined, size: 16),
-              label: const Text("+233 24 567 8901"),
+              label: const Text(AppConfig.supportPhone),
               style: OutlinedButton.styleFrom(
                 foregroundColor: primaryText,
                 side: BorderSide(color: borderColor),
@@ -646,7 +646,7 @@ Widget _buildLegalContactCard(
                 shape: RoundedRectangleBorder(borderRadius: AppRadius.rSm),
               ),
               onPressed: () async {
-                final uri = Uri(scheme: 'tel', path: '+233245678901');
+                final uri = Uri(scheme: 'tel', path: AppConfig.supportPhoneE164);
                 await launchUrl(uri);
               },
             ),

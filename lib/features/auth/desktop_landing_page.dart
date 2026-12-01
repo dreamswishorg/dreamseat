@@ -122,14 +122,14 @@ class _DesktopLandingPageState extends State<DesktopLandingPage> {
               _buildContactOption(
                 icon: Icons.phone_android_rounded,
                 title: 'Customer Line & WhatsApp',
-                detail: '+233 24 567 8901',
+                detail: AppConfig.supportPhone,
                 buttonLabel: 'Call Now',
                 onAction: () async {
-                  final uri = Uri(scheme: 'tel', path: '+233245678901');
+                  final uri = Uri(scheme: 'tel', path: AppConfig.supportPhoneE164);
                   await launchUrl(uri);
                 },
                 onCopy: () {
-                  Clipboard.setData(const ClipboardData(text: '+233 24 567 8901'));
+                  Clipboard.setData(const ClipboardData(text: AppConfig.supportPhone));
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text('Phone number copied to clipboard!'), backgroundColor: AppTheme.primaryGreen),
                   );
@@ -698,7 +698,7 @@ class _DesktopLandingPageState extends State<DesktopLandingPage> {
       column('Support', [
         ('Contact Support', () => _showContactDialog(context)),
         ('Email: ${AppConfig.supportEmail}', () => _showContactDialog(context)),
-        ('Phone: +233 24 567 8901', () => _showContactDialog(context)),
+        ('Phone: ${AppConfig.supportPhone}', () => _showContactDialog(context)),
         ('Terms of Service', () => Navigator.push(context, MaterialPageRoute(builder: (_) => const TermsOfServiceScreen()))),
         ('Privacy Policy', () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PrivacyPolicyScreen()))),
       ]),
