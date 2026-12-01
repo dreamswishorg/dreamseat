@@ -745,58 +745,49 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // WIDE SCREEN REGISTRATION FORM (FITS SCREEN WITHOUT EXCESS SCROLLING)
+  // WIDE SCREEN REGISTRATION FORM — STRUCTURED SECTION CARDS + 3-ROLE SELECTOR
   // ═══════════════════════════════════════════════════════════════════════════
 
   Widget _buildWideRegisterForm() {
-    final merchant = _suRole == 'merchant';
+    final isMerchant = _suRole == 'merchant';
+    final isRider = _suRole == 'rider';
     return Form(
       key: _signUpKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _formHeading('Create your account', 'Join SaverEats to rescue meals and enjoy up to 70% off.'),
+          _formHeading('Create your account', 'Pick your role and get started in under a minute.'),
+          const SizedBox(height: AppSpace.lg),
+          _buildRoleSelectorBar(compact: false),
+          const SizedBox(height: AppSpace.md),
+          _buildRolePerkBanner(),
           const SizedBox(height: AppSpace.xl),
-          Row(
-            children: [
-              Expanded(
-                child: _roleChoice('customer', 'Customer Account', 'Order surplus food at up to 70% off',
-                    Icons.person_outline_rounded, compact: true),
-              ),
-              const SizedBox(width: AppSpace.md),
-              Expanded(
-                child: _roleChoice('merchant', 'Merchant Partner', 'Sell surplus food & earn new revenue',
-                    Icons.storefront_outlined, compact: true),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpace.xl),
-          ..._spaced(merchant
-              ? [
-                  _pair(
-                    _buildInputField(
-                      controller: _suNameController,
-                      label: 'Manager Full Name',
-                      hint: 'Your full name',
-                      icon: Icons.person_outline_rounded,
-                      validator: _required('Name required'),
-                    ),
-                    _buildInputField(
-                      controller: _suEmailController,
-                      label: 'Business Email',
-                      hint: 'store@example.com',
-                      icon: Icons.mail_outline_rounded,
-                      keyboardType: TextInputType.emailAddress,
-                      validator: _emailValidator,
-                    ),
-                  ),
-                  _pair(
-                    _buildInputField(
-                      controller: _suBizNameController,
-                      label: 'Business Name',
-                      hint: 'Restaurant / Bakery name',
-                      icon: Icons.storefront_outlined,
-                      validator: _required('Store name required'),
+
+          // Section 01 — Contact / Account owner details
+          _formSectionCard(
+            stepNumber: '01',
+            title: isMerchant
+                ? 'Manager & Contact'
+                : (isRider ? 'Rider Identity' : 'Your Details'),
+            icon: Icons.badge_outlined,
+            children: isMerchant
+                ? [
+                    _pair(
+                      _buildInputField(
+                        controller: _suNameController,
+                        label: 'Manager Full Name',
+                        hint: 'Your full name',
+                        icon: Icons.person_outline_rounded,
+                        validator: _required('Name required'),
+                      ),
+                      _buildInputField(
+                        controller: _suEmailController,
+                        label: 'Business Email',
+                        hint: 'store@example.com',
+                        icon: Icons.mail_outline_rounded,
+                        keyboardType: TextInputType.emailAddress,
+                        validator: _emailValidator,
+                      ),
                     ),
                     _buildInputField(
                       controller: _suPhoneController,
@@ -807,64 +798,146 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       validator: _required('Phone required'),
                     ),
+                  ]
+                : isRider
+                    ? [
+                        _pair(
+                          _buildInputField(
+                            controller: _suNameController,
+                            label: 'Full Legal Name',
+                            hint: 'As on your Ghana Card / ID',
+                            icon: Icons.person_outline_rounded,
+                            validator: _required('Name is required'),
+                          ),
+                          _buildInputField(
+                            controller: _suEmailController,
+                            label: 'Email Address',
+                            hint: 'rider@example.com',
+                            icon: Icons.mail_outline_rounded,
+                            keyboardType: TextInputType.emailAddress,
+                            validator: _emailValidator,
+                          ),
+                        ),
+                        _buildInputField(
+                          controller: _suPhoneController,
+                          label: 'MoMo / Phone Number',
+                          hint: '0245678901',
+                          icon: Icons.phone_outlined,
+                          keyboardType: TextInputType.phone,
+                          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                          validator: _required('Phone number required'),
+                        ),
+                      ]
+                    : [
+                        _pair(
+                          _buildInputField(
+                            controller: _suNameController,
+                            label: 'Full Name',
+                            hint: 'Your full name',
+                            icon: Icons.person_outline_rounded,
+                            validator: _required('Name is required'),
+                          ),
+                          _buildInputField(
+                            controller: _suPhoneController,
+                            label: 'Phone Number',
+                            hint: '0245678901',
+                            icon: Icons.phone_outlined,
+                            keyboardType: TextInputType.phone,
+                            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                            validator: _phoneValidator,
+                          ),
+                        ),
+                        _pair(
+                          _buildInputField(
+                            controller: _suEmailController,
+                            label: 'Email Address',
+                            hint: 'you@example.com',
+                            icon: Icons.mail_outline_rounded,
+                            keyboardType: TextInputType.emailAddress,
+                            validator: _emailValidator,
+                          ),
+                          _referralField(),
+                          flexA: 3,
+                          flexB: 2,
+                        ),
+                      ],
+          ),
+
+          // Section 02 — Role-specific setup (Merchant or Rider)
+          if (isMerchant) ...[
+            const SizedBox(height: AppSpace.lg),
+            _formSectionCard(
+              stepNumber: '02',
+              title: 'Store Profile',
+              icon: Icons.storefront_outlined,
+              children: [
+                _pair(
+                  _buildInputField(
+                    controller: _suBizNameController,
+                    label: 'Business Name',
+                    hint: 'Restaurant / Bakery name',
+                    icon: Icons.storefront_outlined,
+                    validator: _required('Store name required'),
                   ),
-                  _pair(
-                    _categoryField(),
-                    _buildInputField(
-                      controller: _suBizDescController,
-                      label: 'Store Description',
-                      hint: 'e.g. Artisanal pastries & daily surplus packs',
-                      icon: Icons.description_outlined,
-                      validator: _required('Description required'),
-                    ),
+                  _categoryField(),
+                ),
+                _buildInputField(
+                  controller: _suBizDescController,
+                  label: 'Store Description',
+                  hint: 'e.g. Artisanal pastries & daily surplus packs',
+                  icon: Icons.description_outlined,
+                  validator: _required('Description required'),
+                ),
+              ],
+            ),
+          ] else if (isRider) ...[
+            const SizedBox(height: AppSpace.lg),
+            _formSectionCard(
+              stepNumber: '02',
+              title: 'Vehicle & Verification',
+              icon: Icons.two_wheeler_rounded,
+              children: [
+                _pair(
+                  DsDropdownField<String>(
+                    label: 'Vehicle Type',
+                    value: _suVehicleType,
+                    items: const ['Motorbike', 'Bicycle', 'Scooter', 'Car'],
+                    itemLabel: (v) => v,
+                    icon: Icons.two_wheeler_rounded,
+                    onChanged: (v) => setState(() => _suVehicleType = v),
                   ),
-                  _pair(
-                    _passwordField(label: 'Password'),
-                    _confirmField(hint: 'Re-enter password'),
+                  _buildInputField(
+                    controller: _suLicenseController,
+                    label: 'Driver License / Ghana Card PIN',
+                    hint: 'e.g. GHA-123456789-0',
+                    icon: Icons.badge_outlined,
+                    validator: _required('ID or license is required'),
                   ),
-                ]
-              : [
-                  _pair(
-                    _buildInputField(
-                      controller: _suNameController,
-                      label: 'Full Name',
-                      hint: 'Your full name',
-                      icon: Icons.person_outline_rounded,
-                      validator: _required('Name is required'),
-                    ),
-                    _buildInputField(
-                      controller: _suPhoneController,
-                      label: 'Phone Number',
-                      hint: '0245678901',
-                      icon: Icons.phone_outlined,
-                      keyboardType: TextInputType.phone,
-                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                      validator: _phoneValidator,
-                    ),
-                  ),
-                  _pair(
-                    _buildInputField(
-                      controller: _suEmailController,
-                      label: 'Email Address',
-                      hint: 'you@example.com',
-                      icon: Icons.mail_outline_rounded,
-                      keyboardType: TextInputType.emailAddress,
-                      validator: _emailValidator,
-                    ),
-                    _referralField(),
-                    flexA: 3,
-                    flexB: 2,
-                  ),
-                  _pair(
-                    _passwordField(label: 'Password'),
-                    _confirmField(hint: 'Re-enter password'),
-                  ),
-                ]),
+                ),
+              ],
+            ),
+          ],
+
+          // Final Section — Security & Terms
           const SizedBox(height: AppSpace.lg),
-          _buildTermsCheckbox(),
+          _formSectionCard(
+            stepNumber: (isMerchant || isRider) ? '03' : '02',
+            title: 'Security & Terms',
+            icon: Icons.shield_outlined,
+            children: [
+              _pair(
+                _passwordField(label: 'Password'),
+                _confirmField(hint: 'Re-enter password'),
+              ),
+              _buildPasswordStrengthBar(),
+              _buildTermsCheckbox(),
+            ],
+          ),
           const SizedBox(height: AppSpace.xl),
           _buildPrimaryButton(
-            label: merchant ? 'Register Merchant Account' : 'Create Customer Account',
+            label: isMerchant
+                ? 'Register Merchant Account'
+                : (isRider ? 'Register Rider Account' : 'Create Customer Account'),
             onPressed: _isLoading ? null : _register,
           ),
           const SizedBox(height: AppSpace.xl),
@@ -873,6 +946,272 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
           _socialButtons(),
         ],
       ),
+    );
+  }
+
+  // ── Redesigned Registration Building Blocks ────────────────────────────────
+
+  Widget _buildRoleSelectorBar({required bool compact}) {
+    final roles = [
+      (id: 'customer', label: 'Customer Account', short: 'Customer', icon: Icons.shopping_bag_outlined),
+      (id: 'merchant', label: 'Merchant Partner', short: 'Merchant Partner', icon: Icons.storefront_outlined),
+      (id: 'rider', label: 'Courier / Rider Partner', short: 'Courier / Rider Partner', icon: Icons.two_wheeler_rounded),
+    ];
+
+    return Container(
+      padding: const EdgeInsets.all(5),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF1F5F2),
+        borderRadius: AppRadius.rLg,
+        border: Border.all(color: AppTheme.hairline),
+      ),
+      child: Row(
+        children: [
+          for (var i = 0; i < roles.length; i++) ...[
+            if (i > 0) const SizedBox(width: 5),
+            Expanded(
+              child: _roleSegmentButton(
+                role: roles[i].id,
+                label: compact ? roles[i].short : roles[i].label,
+                icon: roles[i].icon,
+                compact: compact,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _roleSegmentButton({
+    required String role,
+    required String label,
+    required IconData icon,
+    required bool compact,
+  }) {
+    final selected = _suRole == role;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: GestureDetector(
+        onTap: () => setState(() {
+          _suRole = role;
+          _suStep = 0;
+        }),
+        child: AnimatedContainer(
+          duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : AppMotion.base,
+          padding: EdgeInsets.symmetric(
+            horizontal: compact ? 6 : 10,
+            vertical: compact ? 10 : 12,
+          ),
+          decoration: BoxDecoration(
+            color: selected ? AppTheme.deepGreen : Colors.transparent,
+            borderRadius: BorderRadius.circular(11),
+            boxShadow: selected
+                ? [
+                    BoxShadow(
+                      color: AppTheme.deepGreen.withValues(alpha: 0.18),
+                      blurRadius: 8,
+                      offset: const Offset(0, 3),
+                    ),
+                  ]
+                : null,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                icon,
+                size: compact ? 18 : 20,
+                color: selected ? AppTheme.limeAccent : AppTheme.mutedGrey,
+              ),
+              const SizedBox(height: 5),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: compact ? 11 : 12,
+                  fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                  color: selected ? Colors.white : AppTheme.charcoal,
+                  height: 1.2,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRolePerkBanner() {
+    final (IconData icon, String title, String subtitle) = switch (_suRole) {
+      'merchant' => (
+          Icons.trending_up_rounded,
+          'Turn daily surplus into revenue',
+          'List surplus bags in seconds and reach local buyers.',
+        ),
+      'rider' => (
+          Icons.bolt_rounded,
+          'Flexible earnings across Accra',
+          'Accept nearby meal rescue deliveries and get paid fast.',
+        ),
+      _ => (
+          Icons.eco_rounded,
+          'Rescue meals at up to 70% off',
+          'Discover fresh surplus bags from top spots near you.',
+        ),
+    };
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+      decoration: BoxDecoration(
+        color: AppTheme.lightGreenBg,
+        borderRadius: AppRadius.rMd,
+        border: Border.all(color: AppTheme.mintGreen.withValues(alpha: 0.7)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(
+              color: AppTheme.primaryGreen.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(icon, size: 18, color: AppTheme.primaryGreen),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: AppTheme.deepGreen,
+                  ),
+                ),
+                const SizedBox(height: 1),
+                Text(
+                  subtitle,
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    color: AppTheme.deepGreen.withValues(alpha: 0.78),
+                    height: 1.3,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _formSectionCard({
+    required String stepNumber,
+    required String title,
+    required IconData icon,
+    required List<Widget> children,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(AppSpace.lg),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF9FBF9),
+        borderRadius: AppRadius.rLg,
+        border: Border.all(color: AppTheme.hairline),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: AppTheme.deepGreen,
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  stepNumber,
+                  style: const TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w800,
+                    color: AppTheme.limeAccent,
+                    letterSpacing: 0.6,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Icon(icon, size: 15, color: AppTheme.primaryGreen),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  title.toUpperCase(),
+                  style: const TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w800,
+                    color: AppTheme.deepGreen,
+                    letterSpacing: 0.8,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpace.md),
+          ..._spaced(children, gap: AppSpace.md),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPasswordStrengthBar() {
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: _suPasswordController,
+      builder: (context, value, _) {
+        final pw = value.text;
+        if (pw.isEmpty) return const SizedBox.shrink();
+        var score = 0;
+        if (pw.length >= 6) score++;
+        if (pw.length >= 8 && RegExp(r'[A-Z]').hasMatch(pw) && RegExp(r'[0-9]').hasMatch(pw)) score++;
+        if (pw.length >= 10 && RegExp(r'[^A-Za-z0-9]').hasMatch(pw)) score++;
+        final (String label, Color color) = switch (score) {
+          0 => ('Too short (min 6 chars)', AppTheme.errorRed),
+          1 => ('Fair password', AppTheme.warningOrange),
+          2 => ('Good password', AppTheme.primaryGreen),
+          _ => ('Strong password', AppTheme.deepGreen),
+        };
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: List.generate(3, (i) {
+                final active = i < score;
+                return Expanded(
+                  child: Container(
+                    height: 4,
+                    margin: EdgeInsets.only(right: i < 2 ? 6 : 0),
+                    decoration: BoxDecoration(
+                      color: active ? color : AppTheme.hairline,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                  ),
+                );
+              }),
+            ),
+            const SizedBox(height: 5),
+            Text(
+              label,
+              style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: color),
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -895,20 +1234,6 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
           Expanded(flex: flexB, child: b),
         ],
       );
-
-  Widget _roleChoice(String role, String title, String subtitle, IconData icon, {bool compact = false}) {
-    return DsChoiceTile(
-      icon: icon,
-      title: title,
-      subtitle: subtitle,
-      compact: compact,
-      selected: _suRole == role,
-      onTap: () => setState(() {
-        _suRole = role;
-        _suStep = 0;
-      }),
-    );
-  }
 
   String? Function(String?) _required(String message) =>
       (v) => (v == null || v.trim().isEmpty) ? message : null;
@@ -1143,33 +1468,72 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
 
   Widget _buildRegisterForm() {
     const totalSteps = 2;
+    final roleTitle = switch (_suRole) {
+      'merchant' => 'Merchant Partner',
+      'rider' => 'Courier / Rider Partner',
+      _ => 'Customer Account',
+    };
+    final roleIcon = switch (_suRole) {
+      'merchant' => Icons.storefront_outlined,
+      'rider' => Icons.two_wheeler_rounded,
+      _ => Icons.shopping_bag_outlined,
+    };
 
     return Form(
       key: _signUpKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _formHeading('Create your account', 'Join SaverEats to rescue meals and enjoy up to 70% off.'),
-          const SizedBox(height: AppSpace.xl),
+          _formHeading('Create your account', 'Pick your role and get started in under a minute.'),
+          const SizedBox(height: AppSpace.lg),
           DsStepProgress(step: _suStep, total: totalSteps, label: _registerStepLabel()),
-          const SizedBox(height: AppSpace.xl),
+          const SizedBox(height: AppSpace.lg),
 
-          // Account type — chosen on the first step only
+          // Step 1: Compact 3-role segmented selector + perk banner
           if (_suStep == 0) ...[
-            const Text(
-              'Select Account Type',
-              style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppTheme.charcoal),
+            _buildRoleSelectorBar(compact: true),
+            const SizedBox(height: AppSpace.md),
+            _buildRolePerkBanner(),
+            const SizedBox(height: AppSpace.lg),
+          ] else ...[
+            // Step 2: Compact active-role summary pill with quick role switch
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: AppTheme.lightGreenBg,
+                borderRadius: AppRadius.rMd,
+                border: Border.all(color: AppTheme.mintGreen),
+              ),
+              child: Row(
+                children: [
+                  Icon(roleIcon, size: 17, color: AppTheme.primaryGreen),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      roleTitle,
+                      style: const TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w800,
+                        color: AppTheme.deepGreen,
+                      ),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: _isLoading ? null : _prevStep,
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                      minimumSize: Size.zero,
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                    child: const Text('Change', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: AppSpace.sm),
-            _roleChoice('customer', 'Customer Account', 'Order surplus food up to 70% off', Icons.person_outline_rounded),
-            const SizedBox(height: AppSpace.md),
-            _roleChoice('merchant', 'Merchant Partner', 'Sell surplus food & earn new revenue', Icons.storefront_outlined),
-            const SizedBox(height: AppSpace.md),
-            _roleChoice('rider', 'Courier / Rider Partner', 'Deliver orders across Accra & earn GHS', Icons.two_wheeler_rounded),
-            const SizedBox(height: AppSpace.xl),
+            const SizedBox(height: AppSpace.lg),
           ],
 
-          // Step content
+          // Step content inside a structured section card
           AnimatedSwitcher(
             duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : AppMotion.base,
             child: KeyedSubtree(
@@ -1177,7 +1541,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
               child: _buildRegisterStepContent(),
             ),
           ),
-          const SizedBox(height: AppSpace.xxl),
+          const SizedBox(height: AppSpace.xl),
 
           // Navigation
           Row(
@@ -1221,7 +1585,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
 
   Widget _buildRegisterStepContent() {
     final List<Widget> fields;
+    final IconData sectionIcon;
     if (_suRole == 'customer') {
+      sectionIcon = _suStep == 0 ? Icons.person_outline_rounded : Icons.shield_outlined;
       fields = _suStep == 0
           ? [
               _buildInputField(
@@ -1250,8 +1616,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
               ),
               _referralField(),
             ]
-          : [_passwordField(), _confirmField(), _buildTermsCheckbox()];
+          : [_passwordField(), _confirmField(), _buildPasswordStrengthBar(), _buildTermsCheckbox()];
     } else if (_suRole == 'merchant') {
+      sectionIcon = _suStep == 0 ? Icons.badge_outlined : Icons.storefront_outlined;
       fields = _suStep == 0
           ? [
               _buildInputField(
@@ -1280,6 +1647,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
               ),
               _passwordField(),
               _confirmField(),
+              _buildPasswordStrengthBar(),
             ]
           : [
               _buildInputField(
@@ -1308,6 +1676,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
               _buildTermsCheckbox(),
             ];
     } else {
+      sectionIcon = _suStep == 0 ? Icons.person_outline_rounded : Icons.two_wheeler_rounded;
       fields = _suStep == 0
           ? [
               _buildInputField(
@@ -1353,12 +1722,15 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
               ),
               _passwordField(),
               _confirmField(),
+              _buildPasswordStrengthBar(),
               _buildTermsCheckbox(),
             ];
     }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: _spaced(fields),
+    return _formSectionCard(
+      stepNumber: '0${_suStep + 1}',
+      title: _registerStepLabel(),
+      icon: sectionIcon,
+      children: fields,
     );
   }
 

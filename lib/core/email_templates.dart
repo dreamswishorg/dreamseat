@@ -1,5 +1,5 @@
 class EmailTemplates {
-  static const String _logoUrl = 'https://trhefcuuhwavbdqhgamr.supabase.co/storage/v1/object/public/business_branding/logo_full.png';
+  static const String _logoUrl = 'https://dreameats.fly.dev/logo_wordmark.png';
   static const String _primaryColor = '#2E7D32';
 
 
@@ -26,8 +26,7 @@ class EmailTemplates {
 <body>
     <div class="container">
         <div class="header">
-            <img src="$_logoUrl" alt="SaverEats" height="40" style="margin-bottom: 10px;">
-            <div style="color: #ffffff; font-weight: 800; font-size: 20px; letter-spacing: -0.5px;">DREAM<span style="opacity: 0.8">EATS</span></div>
+            <img src="$_logoUrl" alt="SaverEats" height="40" style="background: #ffffff; padding: 8px 14px; border-radius: 10px;">
         </div>
         <div class="content">
             $content

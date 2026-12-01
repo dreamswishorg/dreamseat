@@ -114,11 +114,6 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             loading: _isLoading,
             onPressed: _isLoading ? null : _sendResetLink,
           ),
-          const SizedBox(height: AppSpace.sm),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Back to Sign In'),
-          ),
         ],
       ),
     );
