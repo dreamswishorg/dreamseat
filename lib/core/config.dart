@@ -43,7 +43,7 @@ class AppConfig {
   // ─── App Info ─────────────────────────────────────────────────────────────
   static const String appName = 'SaverEats';
   static const String appVersion = '1.0.0';
-  static const String supportEmail = 'support@savereats.com';
+  static const String supportEmail = 'hello@savereats.com';
   static const String supportPhone = '059 1953 409';
   static const String supportPhoneE164 = '+233591953409';
   static const String websiteUrl = 'https://dreameats.fly.dev';

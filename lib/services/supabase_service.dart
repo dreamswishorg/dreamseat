@@ -2635,13 +2635,9 @@ class SupabaseService {
         debugPrint('delete_user_account RPC error: $e');
       }
 
-      if (!rpcSucceeded) {
-        try {
-          await _db.from('profiles').delete().eq('id', user.id);
-        } catch (e) {
-          debugPrint('Profile row delete fallback: $e');
-        }
-      }
+      // Never report success unless the auth user was really deleted;
+      // a profile-only delete would leave the login alive (store policy).
+      if (!rpcSucceeded) return false;
 
       await CacheManager().clearAll();
       await signOut();

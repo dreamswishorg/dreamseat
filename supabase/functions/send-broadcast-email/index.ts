@@ -12,7 +12,7 @@ const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "
 const BREVO_API_KEY = Deno.env.get("BREVO_API_KEY") ?? "";
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
 const FROM_NAME = Deno.env.get("SMTP_FROM_NAME") ?? "SaverEats";
-const FROM_EMAIL = Deno.env.get("SMTP_USER") ?? "support@savereats.com";
+const FROM_EMAIL = Deno.env.get("SMTP_USER") ?? "hello@savereats.com";
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {

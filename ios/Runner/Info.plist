@@ -43,8 +43,6 @@
 	<string>SaverEats uses the camera to scan QR codes for pickup verification.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>SaverEats uses Face ID for quick and secure sign-in.</string>
-	<key>NSLocationAlwaysUsageDescription</key>
-	<string>SaverEats needs your location to discover nearby food rescue deals and surplus meals.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>SaverEats needs your location to discover nearby food rescue deals and surplus meals.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
