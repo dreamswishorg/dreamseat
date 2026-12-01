@@ -1,5 +1,5 @@
 class EmailTemplates {
-  static const String _logoUrl = 'https://dreameats.fly.dev/logo_wordmark.png';
+  static const String _logoUrl = 'https://savereats.com/logo_wordmark.png';
   static const String _primaryColor = '#2E7D32';
 
 
@@ -33,7 +33,7 @@ class EmailTemplates {
         </div>
         <div class="footer">
             <p><strong>SaverEats Ghana</strong><br>Saving meals, saving the planet 🌿</p>
-            <p>Accra, Ghana • <a href="https://dreameats.fly.dev" style="color: $_primaryColor; text-decoration: none;">Website</a></p>
+            <p>Accra, Ghana • <a href="https://savereats.com" style="color: $_primaryColor; text-decoration: none;">Website</a></p>
             <p style="opacity: 0.6; margin-top: 20px;">© 2024 SaverEats. All rights reserved.</p>
         </div>
     </div>

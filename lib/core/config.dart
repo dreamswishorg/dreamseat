@@ -22,7 +22,7 @@ class AppConfig {
   /// Paystack live public key
   static const String paystackPublicKey = String.fromEnvironment(
     'PAYSTACK_PUBLIC_KEY',
-    defaultValue: 'pk_live_e6500f08c004c1a3bd280e13937920e745f095ea',
+    defaultValue: 'pk_live_260d120f8085bc5d6f023e295fe93e88e33a6c21',
   );
 
   /// Paystack live secret key — NEVER embedded in client.
@@ -46,9 +46,9 @@ class AppConfig {
   static const String supportEmail = 'hello@savereats.com';
   static const String supportPhone = '059 1953 409';
   static const String supportPhoneE164 = '+233591953409';
-  static const String websiteUrl = 'https://dreameats.fly.dev';
-  static const String privacyPolicyUrl = 'https://dreameats.fly.dev/privacy.html';
-  static const String termsOfServiceUrl = 'https://dreameats.fly.dev/terms.html';
+  static const String websiteUrl = 'https://savereats.com';
+  static const String privacyPolicyUrl = 'https://savereats.com/privacy.html';
+  static const String termsOfServiceUrl = 'https://savereats.com/terms.html';
   static const String currency = 'GHS';
   static const String currencyCode = 'GHS';
 
