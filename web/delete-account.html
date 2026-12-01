@@ -3,18 +3,517 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Request Account & Data Deletion — SaverEats</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <title>Account &amp; Data Deletion — SaverEats</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <meta name="theme-color" content="#0F3D26">
   <link rel="icon" type="image/png" href="favicon.png?v=2">
   <link rel="stylesheet" href="site.css">
+  <style>
+    /* Page-specific modern layout for SaverEats Privacy & Deletion Center */
+    .topbar-inner { max-width: 1080px; }
+    .brand img {
+      width: auto;
+      height: 34px;
+      border-radius: 6px;
+      border: 0;
+      object-fit: contain;
+      background: #fff;
+      padding: 4px 8px;
+    }
+
+    .page-shell {
+      max-width: 1080px;
+      margin: 28px auto 64px;
+      padding: 0 20px;
+    }
+
+    /* ── Hero ────────────────────────────────────────────── */
+    .del-hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--deep-2) 0%, var(--deep) 100%);
+      color: #fff;
+      border-radius: var(--radius-xl);
+      padding: 44px 48px 40px;
+      overflow: hidden;
+      box-shadow: 0 18px 42px rgba(15, 61, 38, .14);
+      margin-bottom: 28px;
+    }
+    .del-hero::before {
+      content: "";
+      position: absolute;
+      right: -70px;
+      top: -70px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(183, 227, 74, .18) 0%, rgba(183, 227, 74, 0) 70%);
+      pointer-events: none;
+    }
+    .del-hero::after {
+      content: "";
+      position: absolute;
+      right: 60px;
+      bottom: -90px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .10);
+      pointer-events: none;
+    }
+    .del-hero .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(183, 227, 74, .16);
+      border: 1px solid rgba(183, 227, 74, .28);
+      color: var(--lime);
+      margin-bottom: 16px;
+    }
+    .del-hero h1 {
+      max-width: 24ch;
+      margin-bottom: 10px;
+    }
+    .del-hero-sub {
+      color: rgba(255, 255, 255, .80);
+      font-size: 15.5px;
+      max-width: 60ch;
+      margin-bottom: 24px;
+    }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, .92);
+      background: rgba(255, 255, 255, .09);
+      border: 1px solid rgba(255, 255, 255, .14);
+      padding: 6px 13px;
+      border-radius: 999px;
+    }
+    .trust-pill svg { flex-shrink: 0; color: var(--lime); }
+
+    /* ── 2-Column Workspace ─────────────────────────────── */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .panel + .panel { margin-top: 20px; }
+
+    .panel-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .9px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .panel-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -.4px;
+      margin-bottom: 6px;
+    }
+    .panel-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    /* In-app deletion steps */
+    .path-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .path-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      background: #F7FAF7;
+      border: 1px solid rgba(46, 125, 50, .14);
+    }
+    .path-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--mint);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .path-item strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--deep);
+      margin-bottom: 2px;
+    }
+    .path-item span {
+      display: block;
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+    .kbd-path {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--deep);
+      background: #fff;
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 12px;
+    }
+
+    /* Data handling cards */
+    .data-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .data-box {
+      border-radius: var(--radius-sm);
+      padding: 15px 16px;
+      border: 1px solid var(--hairline);
+    }
+    .data-box.erased {
+      background: #FFF8F8;
+      border-color: rgba(239, 68, 68, .22);
+    }
+    .data-box.retained {
+      background: #FFFBF2;
+      border-color: rgba(217, 119, 6, .24);
+    }
+    .data-box-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .data-box.erased .data-box-head { color: #B91C1C; }
+    .data-box.retained .data-box-head { color: #B45309; }
+    .data-box p {
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* 3-Step Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+    }
+    .t-step {
+      background: #FAFAF8;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+    .t-num {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--lime);
+      background: var(--deep);
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      letter-spacing: .5px;
+    }
+    .t-step strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .t-step span {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+      display: block;
+    }
+
+    /* Direct support bar */
+    .support-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+    }
+    .support-link {
+      flex: 1 1 180px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: #F8FAF8;
+      border: 1px solid var(--hairline);
+      color: var(--deep);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .support-link:hover {
+      border-color: var(--primary);
+      background: var(--mint);
+      text-decoration: none;
+    }
+
+    /* ── Form Card (Right Column) ───────────────────────── */
+    .form-panel {
+      position: sticky;
+      top: 84px;
+    }
+    .form-panel form { margin-top: 4px; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* Segmented role selector */
+    .role-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 5px;
+      background: #F1F5F2;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+    }
+    .role-option { position: relative; }
+    .role-option input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      min-height: 0;
+      padding: 0;
+      pointer-events: none;
+    }
+    .role-option label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin: 0;
+      padding: 11px 8px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+      text-align: center;
+      transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+      min-height: 58px;
+    }
+    .role-option input:checked + label {
+      background: var(--deep);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 61, 38, .20);
+    }
+    .role-option input:checked + label svg { color: var(--lime); }
+    .role-option input:focus-visible + label {
+      outline: 3px solid rgba(46, 125, 50, .45);
+      outline-offset: 2px;
+    }
+
+    /* Reason quick chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .reason-chip {
+      width: auto;
+      min-height: 32px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background: #F4F6F4;
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .reason-chip:hover {
+      background: var(--mint);
+      border-color: var(--primary);
+      color: var(--deep);
+      filter: none;
+    }
+    .reason-chip.active {
+      background: var(--deep);
+      border-color: var(--deep);
+      color: #fff;
+    }
+
+    /* Confirmation checkbox */
+    .confirm-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 15px;
+      border-radius: var(--radius-md);
+      background: #FFF8F8;
+      border: 1px solid rgba(239, 68, 68, .24);
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+    .confirm-box input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      min-height: 20px;
+      margin-top: 2px;
+      accent-color: #DC2626;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .confirm-box span {
+      font-size: 13px;
+      color: #7F1D1D;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+
+    .submit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: linear-gradient(180deg, #DC2626 0%, #B91C1C 100%);
+      box-shadow: 0 8px 20px rgba(185, 28, 28, .22);
+    }
+    .submit-btn:hover { filter: brightness(1.04); }
+
+    .form-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+      margin-bottom: 0;
+    }
+
+    /* Success state */
+    .success-message {
+      display: none;
+      margin-top: 0;
+      text-align: center;
+      padding: 32px 24px;
+      background: #F4FBF5;
+      border: 1px solid rgba(46, 125, 50, .26);
+      border-radius: var(--radius-md);
+    }
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--deep);
+      color: var(--lime);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .success-message h3 {
+      font-size: 20px;
+      color: var(--deep);
+      margin-bottom: 8px;
+    }
+    .success-message p {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin: 0 auto 14px;
+    }
+    .success-meta {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--deep);
+      background: #fff;
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      padding: 6px 14px;
+    }
+
+    .site-footer {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .site-footer p { margin: 0; font-size: 13px; color: var(--muted); }
+    .site-footer-links { display: flex; gap: 16px; }
+    .site-footer-links a { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .site-footer-links a:hover { color: var(--deep); }
+
+    @media (max-width: 860px) {
+      .workspace { grid-template-columns: 1fr; }
+      .form-panel { position: static; }
+      .del-hero { padding: 34px 26px 30px; }
+    }
+    @media (max-width: 560px) {
+      .page-shell { margin: 16px auto 40px; padding: 0 14px; }
+      .del-hero { border-radius: var(--radius-lg); padding: 28px 20px 24px; }
+      .panel { padding: 20px; }
+      .form-row { grid-template-columns: 1fr; }
+      .timeline { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
   <div class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="/" aria-label="SaverEats home"><img src="logo_wordmark.png?v=2" alt="SaverEats" style="height:34px;width:auto;border-radius:6px;background:#fff;padding:4px 8px;"></a>
+      <a class="brand" href="/" aria-label="SaverEats home">
+        <img src="logo_wordmark.png?v=2" alt="SaverEats">
+      </a>
       <nav class="nav" aria-label="Site">
         <a href="terms.html">Terms</a>
         <a href="privacy.html">Privacy</a>
@@ -24,98 +523,250 @@
     </div>
   </div>
 
-  <main>
-  <div class="container">
-    <header>
-      <span class="badge">Google Play & Apple App Store Data Compliance</span>
-      <h1>Request Account & Data Deletion</h1>
-      <p>SaverEats Ghana &bull; User Privacy & Data Protection Center</p>
-    </header>
+  <main class="page-shell">
+    <section class="del-hero" aria-labelledby="page-title">
+      <span class="badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Google Play &amp; App Store Data Compliance
+      </span>
+      <h1 id="page-title">Account &amp; Data Deletion</h1>
+      <p class="del-hero-sub">
+        You are always in control of your personal data on SaverEats Ghana. Delete your account instantly inside the app or submit a verified web request below.
+      </p>
+      <div class="trust-strip">
+        <span class="trust-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Processed within 48 hours
+        </span>
+        <span class="trust-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+          Permanent profile purge
+        </span>
+        <span class="trust-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Ghana Data Protection &amp; GRA compliant
+        </span>
+      </div>
+    </section>
 
-    <div class="info-card">
-      <h3>How to delete your account:</h3>
-      <p><strong>Option 1 (Inside the SaverEats App):</strong></p>
-      <ul>
-        <li>For Customers: Open the app &rarr; go to <strong>Profile</strong> &rarr; <strong>Settings</strong> &rarr; <strong>Delete Account</strong>.</li>
-        <li>For Merchants: Open the portal &rarr; go to <strong>Profile & Settings</strong> &rarr; <strong>Delete Account</strong>.</li>
-      </ul>
-      <p><strong>Option 2 (Web Request if App is Uninstalled):</strong></p>
-      <p>If you have uninstalled the app or cannot log in, submit the form below. Our support team will verify your identity and purge your account within 48 hours.</p>
+    <div class="workspace">
+      <!-- Left Column: Guidance, Data Handling & Support -->
+      <div>
+        <section class="panel" aria-labelledby="inapp-heading">
+          <div class="panel-kicker">Option 1 · Instant</div>
+          <h2 class="panel-title" id="inapp-heading">Delete directly in the SaverEats app</h2>
+          <p class="panel-desc">If you still have the app installed and can sign in, self-service deletion removes your account immediately.</p>
+          <div class="path-list">
+            <div class="path-item">
+              <div class="path-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div>
+                <strong>Customer Account</strong>
+                <span>Open SaverEats &rarr; <span class="kbd-path">Profile</span> &rarr; <span class="kbd-path">Settings</span> &rarr; <span class="kbd-path">Delete Account</span></span>
+              </div>
+            </div>
+            <div class="path-item">
+              <div class="path-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </div>
+              <div>
+                <strong>Merchant Partner</strong>
+                <span>Open Merchant Portal &rarr; <span class="kbd-path">Profile &amp; Settings</span> &rarr; <span class="kbd-path">Delete Account</span></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="data-heading">
+          <div class="panel-kicker">Transparency</div>
+          <h2 class="panel-title" id="data-heading">What happens to your data</h2>
+          <p class="panel-desc">Clear breakdown of what is permanently erased versus what must be retained by law.</p>
+
+          <div class="data-grid">
+            <div class="data-box erased">
+              <div class="data-box-head">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                Permanently Deleted
+              </div>
+              <p>Profile details (name, email, phone number, address, avatar), login credentials, device push tokens, saved payment tokens, and notification preferences.</p>
+            </div>
+            <div class="data-box retained">
+              <div class="data-box-head">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Retained for Statutory Compliance (Decoupled)
+              </div>
+              <p>Past financial transaction and invoice records are kept strictly for the statutory period required under Ghana tax &amp; accounting law (GRA compliance) and are decoupled from your active login.</p>
+            </div>
+          </div>
+
+          <div class="timeline" aria-label="Deletion process timeline">
+            <div class="t-step">
+              <span class="t-num">01</span>
+              <strong>Submit request</strong>
+              <span>Send your registered email &amp; phone.</span>
+            </div>
+            <div class="t-step">
+              <span class="t-num">02</span>
+              <strong>Verify identity</strong>
+              <span>Quick confirmation via email or SMS.</span>
+            </div>
+            <div class="t-step">
+              <span class="t-num">03</span>
+              <strong>Full purge</strong>
+              <span>Account erased within 48 hours.</span>
+            </div>
+          </div>
+
+          <div class="support-bar">
+            <a class="support-link" href="mailto:support@savereats.com">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              support@savereats.com
+            </a>
+            <a class="support-link" href="tel:+233591953409">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              059 1953 409
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Web Deletion Request Form -->
+      <section class="panel form-panel" aria-labelledby="form-heading">
+        <div class="panel-kicker">Option 2 · Web Request</div>
+        <h2 class="panel-title" id="form-heading">Submit a deletion request</h2>
+        <p class="panel-desc">Uninstalled the app or lost access to your login? Complete this form and our Data Protection team will purge your account within 48 hours.</p>
+
+        <form id="deleteForm" onsubmit="handleDeleteSubmit(event)">
+          <label>Account Type *</label>
+          <div class="role-group" role="radiogroup" aria-label="Account Role">
+            <div class="role-option">
+              <input type="radio" name="role" id="role-customer" value="customer" checked>
+              <label for="role-customer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                Customer
+              </label>
+            </div>
+            <div class="role-option">
+              <input type="radio" name="role" id="role-merchant" value="merchant">
+              <label for="role-merchant">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                Merchant
+              </label>
+            </div>
+            <div class="role-option">
+              <input type="radio" name="role" id="role-rider" value="rider">
+              <label for="role-rider">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
+                Rider
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Registered Email *</label>
+              <input type="email" id="email" required autocomplete="email" placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+              <label for="phone">Registered Phone *</label>
+              <input type="tel" id="phone" required autocomplete="tel" placeholder="e.g. 059 1953 409">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reason">Reason for leaving (Optional)</label>
+            <div class="chip-row" aria-label="Quick reason options">
+              <button type="button" class="reason-chip" onclick="pickReason(this, 'No longer using the app')">No longer needed</button>
+              <button type="button" class="reason-chip" onclick="pickReason(this, 'Privacy concerns')">Privacy concerns</button>
+              <button type="button" class="reason-chip" onclick="pickReason(this, 'Switching to another account')">Switching account</button>
+              <button type="button" class="reason-chip" onclick="pickReason(this, 'Too many notifications')">Notifications</button>
+            </div>
+            <textarea id="reason" rows="3" placeholder="Any extra details you'd like to share..."></textarea>
+          </div>
+
+          <label class="confirm-box" for="confirmDelete">
+            <input type="checkbox" id="confirmDelete" required>
+            <span>I understand this permanently deletes my SaverEats account, profile, and loyalty balance, and cannot be undone.</span>
+          </label>
+
+          <button type="submit" id="submitBtn" class="submit-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+            Submit Permanent Deletion Request
+          </button>
+          <p class="form-note">We will confirm via your registered email &amp; phone before finalizing.</p>
+        </form>
+
+        <div id="successMsg" class="success-message" role="status" aria-live="polite">
+          <div class="success-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3>Deletion Request Received</h3>
+          <p>We have logged your account and data deletion request. A confirmation message will be sent to your registered contacts to complete identity verification and purge your account within 48 hours.</p>
+          <span class="success-meta" id="successEmail"></span>
+        </div>
+      </section>
     </div>
 
-    <div class="info-card">
-      <h3>What happens to your data:</h3>
-      <ul>
-        <li><strong>Permanently Deleted:</strong> Your profile details (name, email, phone number, address, avatar), authentication credentials, device push tokens, saved payment tokens, and notification preferences.</li>
-        <li><strong>Retained Data:</strong> Past financial transaction and invoice records are retained strictly for the statutory period required under Ghana tax and accounting law (GRA compliance). These records are decoupled from your active login.</li>
-      </ul>
-    </div>
-
-    <form id="deleteForm" onsubmit="handleDeleteSubmit(event)">
-      <div class="form-group">
-        <label for="email">Registered Email Address *</label>
-        <input type="email" id="email" required placeholder="e.g. name@example.com">
+    <footer class="site-footer">
+      <p>&copy; 2026 SaverEats Ghana. All rights reserved.</p>
+      <div class="site-footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:support@savereats.com">Data Protection Officer</a>
       </div>
-
-      <div class="form-group">
-        <label for="phone">Registered Phone Number *</label>
-        <input type="tel" id="phone" required placeholder="e.g. +233 24 123 4567">
-      </div>
-
-      <div class="form-group">
-        <label for="role">Account Role *</label>
-        <select id="role" required>
-          <option value="customer">Customer</option>
-          <option value="merchant">Merchant / Store Owner</option>
-          <option value="rider">Delivery Rider</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="reason">Reason for leaving (Optional)</label>
-        <textarea id="reason" rows="3" placeholder="Tell us why you would like to delete your account..."></textarea>
-      </div>
-
-      <button type="submit" id="submitBtn">Submit Permanent Deletion Request</button>
-    </form>
-
-    <div id="successMsg" class="success-message">
-      <strong>Deletion Request Received</strong><br>
-      We have received your account and data deletion request. A confirmation email and SMS will be sent to your registered contacts to finalize identity verification and initiate account purging.
-    </div>
-
-    <footer>
-      <p>Need immediate support? Contact our Data Protection Officer at <a href="mailto:support@savereats.com">support@savereats.com</a>.</p>
-      <p style="margin-top: 8px;">&copy; 2026 SaverEats. All rights reserved.</p>
     </footer>
-  </div>
   </main>
 
   <script>
+    var SUPABASE_URL = "https://trhefcuuhwavbdqhgamr.supabase.co";
+    var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRyaGVmY3V1aHdhdmJkcWhnYW1yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIxOTc3NjgsImV4cCI6MjA5Nzc3Mzc2OH0.hoEq_NPK-wbcyYAfFYAXOUEeTGjvmk77ukX_YSKUwN4";
+
+    function pickReason(el, text) {
+      document.querySelectorAll('.reason-chip').forEach(function (c) { c.classList.remove('active'); });
+      el.classList.add('active');
+      document.getElementById('reason').value = text;
+    }
+
     function handleDeleteSubmit(e) {
       e.preventDefault();
       var btn = document.getElementById('submitBtn');
       var form = document.getElementById('deleteForm');
       var success = document.getElementById('successMsg');
-      
+      var successEmail = document.getElementById('successEmail');
+
+      var email = document.getElementById('email').value.trim();
+      var phone = document.getElementById('phone').value.trim();
+      var roleEl = document.querySelector('input[name="role"]:checked');
+      var role = roleEl ? roleEl.value : 'customer';
+      var reason = document.getElementById('reason').value.trim();
+
+      var originalHtml = btn.innerHTML;
       btn.disabled = true;
-      btn.innerText = "Submitting...";
+      btn.textContent = "Submitting request...";
 
-      // Mailto fallback or API submission
-      var email = document.getElementById('email').value;
-      var phone = document.getElementById('phone').value;
-      var role = document.getElementById('role').value;
-      var reason = document.getElementById('reason').value;
-
-      var mailtoUrl = "mailto:support@savereats.com?subject=" + 
-        encodeURIComponent("Account Deletion Request - " + email) + 
-        "&body=" + encodeURIComponent("Account Deletion Request:\nEmail: " + email + "\nPhone: " + phone + "\nRole: " + role + "\nReason: " + reason);
-
-      setTimeout(function() {
+      fetch(SUPABASE_URL + "/rest/v1/deletion_requests", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({ email: email, phone: phone, role: role, reason: reason || null })
+      }).then(function (res) {
+        if (!res.ok) { throw new Error("HTTP " + res.status); }
         form.style.display = 'none';
+        successEmail.textContent = email + " · " + role.charAt(0).toUpperCase() + role.slice(1);
         success.style.display = 'block';
-        window.location.href = mailtoUrl;
-      }, 600);
+      }).catch(function () {
+        // Network or server failure: fall back to email so the request is never lost.
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+        window.location.href = "mailto:support@savereats.com?subject=" +
+          encodeURIComponent("Account Deletion Request - " + email) +
+          "&body=" + encodeURIComponent("Account Deletion Request:\nEmail: " + email + "\nPhone: " + phone + "\nRole: " + role + "\nReason: " + reason);
+      });
     }
   </script>
 </body>
