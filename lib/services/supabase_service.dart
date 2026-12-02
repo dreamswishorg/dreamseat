@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
@@ -429,6 +430,36 @@ class SupabaseService {
             rethrow;
           }
         }
+      }
+
+      // On iOS & Android, use native Google Sign-In + signInWithIdToken so the
+      // Google prompt displays "SaverEats" without redirecting through supabase.co.
+      if (!kIsWeb &&
+          provider == OAuthProvider.google &&
+          (defaultTargetPlatform == TargetPlatform.iOS ||
+              defaultTargetPlatform == TargetPlatform.android)) {
+        final googleSignIn = GoogleSignIn(
+          clientId: defaultTargetPlatform == TargetPlatform.iOS
+              ? AppConfig.googleIosClientId
+              : null,
+          serverClientId: AppConfig.googleWebClientId,
+        );
+        final googleUser = await googleSignIn.signIn();
+        if (googleUser == null) {
+          // User cancelled native Google Sign-In picker.
+          return;
+        }
+        final googleAuth = await googleUser.authentication;
+        final idToken = googleAuth.idToken;
+        if (idToken == null || idToken.isEmpty) {
+          throw Exception('Google Sign-In did not return an ID token.');
+        }
+        await _db.auth.signInWithIdToken(
+          provider: OAuthProvider.google,
+          idToken: idToken,
+          accessToken: googleAuth.accessToken,
+        );
+        return;
       }
 
       final redirectUrl = kIsWeb

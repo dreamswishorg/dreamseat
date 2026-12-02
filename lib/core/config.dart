@@ -43,6 +43,12 @@ class AppConfig {
     defaultValue: '698849280340-f5nfrp8b9spik3f7inh31a778fmtcn2d.apps.googleusercontent.com',
   );
 
+  /// Google OAuth iOS Client ID for native iOS Google Sign-In
+  static const String googleIosClientId = String.fromEnvironment(
+    'GOOGLE_IOS_CLIENT_ID',
+    defaultValue: '698849280340-btb3jaj0i1jc84at7ef7qt22gsvfo5sb.apps.googleusercontent.com',
+  );
+
   // ─── Firebase ─────────────────────────────────────────────────────────────
   /// Firebase project ID (used for FCM via Edge Function)
   static const String firebaseProjectId = 'dreamseat-75ed1';
