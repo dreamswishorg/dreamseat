@@ -1414,7 +1414,7 @@ class AppStateManager extends Notifier<AppState> {
           <h1>$title</h1>
           <p>$message</p>
           <p>Target Audience: ${audience.toUpperCase()}</p>
-          <a href="https://dreameats.app" class="button">Open SaverEats</a>
+          <a href="https://savereats.com" class="button">Open SaverEats</a>
         ''');
 
         await _supa.sendGlobalEmail(

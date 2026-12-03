@@ -171,7 +171,7 @@ function buildTemplate(template: string, data: Record<string, string>): string {
       <h2>Hey ${data.name ?? "there"} 👋</h2>
       <p>Your SaverEats account is ready. Discover surplus meals from restaurants, bakeries, and farms across Ghana at up to <strong>70% off</strong>.</p>
       <p>Every meal you rescue helps reduce food waste and supports local businesses.</p>
-      <a href="https://dreameats.com.gh" class="cta">Start Exploring Deals →</a>
+      <a href="https://savereats.com" class="cta">Start Exploring Deals →</a>
     </div>
     <div class="footer">
       <p>SaverEats | Accra, Ghana</p>

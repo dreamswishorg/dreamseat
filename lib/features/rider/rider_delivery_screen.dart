@@ -120,7 +120,7 @@ class _RiderDeliveryScreenState extends ConsumerState<RiderDeliveryScreen> {
                   orderId: widget.order.id,
                   status: 'delivered',
                   pin: pin,
-                  proofUrl: 'https://dreameats.gh/pod/${widget.order.id}.jpg',
+                  proofUrl: 'https://savereats.com/pod/${widget.order.id}.jpg',
                 );
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(

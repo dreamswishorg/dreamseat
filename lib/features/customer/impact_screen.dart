@@ -319,7 +319,7 @@ class ImpactScreen extends ConsumerWidget {
         : 'REF-${user?.id.shortId(6).toUpperCase() ?? "DREAM"}';
 
     final inviteMessage =
-        "🌱 I've rescued $mealsCount surplus meals and saved ${co2Kg.toStringAsFixed(1)}kg CO₂ on SaverEats Ghana! Join the movement and get 50 Dream Points + GH₵15 credit on your first meal rescue with my referral code: $referralCode\n\nhttps://dreameats.app";
+        "🌱 I've rescued $mealsCount surplus meals and saved ${co2Kg.toStringAsFixed(1)}kg CO₂ on SaverEats Ghana! Join the movement and get 50 Dream Points + GH₵15 credit on your first meal rescue with my referral code: $referralCode\n\nhttps://savereats.com";
 
     showModalBottomSheet(
       context: context,

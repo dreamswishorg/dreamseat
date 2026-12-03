@@ -644,7 +644,7 @@ class _LoyaltyReferralScreenState extends ConsumerState<LoyaltyReferralScreen> w
                 icon: Icons.share_rounded,
                 onPressed: () {
                   Clipboard.setData(ClipboardData(
-                    text: 'Join SaverEats with my code $referralCode to get 50 Dream Points + discount on your first food rescue package!\nhttps://dreameats.app',
+                    text: 'Join SaverEats with my code $referralCode to get 50 Dream Points + discount on your first food rescue package!\nhttps://savereats.com',
                   ));
                   AppToast.success(context, 'Invite message copied! Ready to paste in WhatsApp.');
                 },

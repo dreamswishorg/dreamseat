@@ -82,3 +82,8 @@ supabase/reset_*.sql
 supabase/.temp/
 .github/
 
+
+# Android release signing secrets (never commit!)
+android/key.properties
+*.jks
+*.keystore

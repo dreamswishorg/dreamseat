@@ -53,7 +53,7 @@ class EmailTemplates {
         </ul>
     </div>
     <p>Ready to rescue your first meal?</p>
-    <a href="https://dreameats.app" class="button">Explore Deals Nearby</a>
+    <a href="https://savereats.com" class="button">Explore Deals Nearby</a>
 ''');
 
   static String orderConfirmed({
@@ -81,7 +81,7 @@ class EmailTemplates {
 
     <p style="font-size: 13px; color: #64748b;"><strong>Note:</strong> Please show your collection code at the counter during the pickup window. The merchant will verify it to complete your rescue.</p>
 
-    <a href="https://dreameats.app/orders" class="button">View My Rescue Ticket</a>
+    <a href="https://savereats.com/orders" class="button">View My Rescue Ticket</a>
 ''');
 
   static String merchantNewOrder({
@@ -106,7 +106,7 @@ class EmailTemplates {
         ⏳ AWAITING CUSTOMER PICKUP
     </div>
 
-    <a href="https://dreameats.app/merchant" class="button">Open Merchant Dashboard</a>
+    <a href="https://savereats.com/merchant" class="button">Open Merchant Dashboard</a>
 ''');
 
   static String passwordReset(String link) => base('''
@@ -136,7 +136,7 @@ class EmailTemplates {
             <li>Set your pickup windows.</li>
         </ul>
     </div>
-    <a href="https://dreameats.app/merchant" class="button">Go to Merchant Dashboard</a>
+    <a href="https://savereats.com/merchant" class="button">Go to Merchant Dashboard</a>
 ''');
 
   static String disputeResolved(String ticketId, String resolution) => base('''
@@ -147,6 +147,6 @@ class EmailTemplates {
         <p>$resolution</p>
     </div>
     <p>Thank you for your patience as we work to keep SaverEats fair for everyone.</p>
-    <a href="https://dreameats.app/support" class="button">View Ticket Details</a>
+    <a href="https://savereats.com/support" class="button">View Ticket Details</a>
 ''');
 }
