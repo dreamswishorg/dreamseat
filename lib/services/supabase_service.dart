@@ -238,19 +238,34 @@ class SupabaseService {
     }
   }
 
-  /// Sends a password reset email to the specified address.
+  /// Sends a branded password reset email via our Hostinger SMTP Edge Function.
   ///
-  /// The user will be redirected to `dreameats://reset-password` when clicking
-  /// the recovery link. Returns `null` on success, or an error message on failure.
+  /// The user will be redirected to `dreameats://reset-password` on mobile
+  /// (or `https://savereats.com` on web) when clicking the recovery link.
+  /// Returns `null` on success, or an error message on failure.
   Future<String?> resetPasswordForEmail(String email) async {
+    final redirectTo = kIsWeb ? 'https://savereats.com' : 'dreameats://reset-password';
     try {
-      await _db.auth.resetPasswordForEmail(
-        email,
-        redirectTo: 'dreameats://reset-password',
+      final res = await _db.functions.invoke(
+        'send-password-reset',
+        body: {
+          'email': email.trim(),
+          'redirectTo': redirectTo,
+        },
       );
-      return null;
-    } on AuthException catch (e) {
-      return e.message;
+      final data = res.data;
+      if (data is Map && data['success'] == true) {
+        return null;
+      }
+      final errMsg = (data is Map ? data['error']?.toString() : null) ??
+          'Unable to send password reset email. Please try again.';
+      return errMsg;
+    } on FunctionException catch (e) {
+      final details = e.details;
+      if (details is Map && details['error'] != null) {
+        return details['error'].toString();
+      }
+      return e.reasonPhrase ?? 'Unable to send password reset email.';
     } catch (e) {
       return e.toString();
     }
