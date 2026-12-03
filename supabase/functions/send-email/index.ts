@@ -1,15 +1,12 @@
 // Supabase Edge Function: send-email
-// Sends transactional emails via Brevo (formerly Sendinblue) HTTP API
-// Free tier: 300 emails/day — no credit card needed
-// OR via Resend.com (100 emails/day free)
-//
-// Why not direct SMTP: Supabase Edge Functions (Deno Isolates) cannot make
-// outbound TCP connections. Must use HTTP APIs instead.
+// Sends transactional emails via Hostinger SMTP (nodemailer on port 465 SSL),
+// with optional Resend or Brevo HTTP API fallbacks.
 //
 // Deploy: supabase functions deploy send-email
-// Secrets needed: BREVO_API_KEY=your_key_here (get free at app.brevo.com)
+// Secrets: SMTP_HOST=smtp.hostinger.com SMTP_PORT=465 SMTP_USER=hello@savereats.com SMTP_PASS=... SMTP_FROM_NAME=SaverEats
 
 import { serve } from "https://deno.land/std@0.208.0/http/server.ts";
+import nodemailer from "npm:nodemailer@6.9.16";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -17,11 +14,14 @@ const CORS_HEADERS = {
     "authorization, x-client-info, apikey, content-type",
 };
 
-// Brevo (Sendinblue) or Resend API key — set via supabase secrets
+const SMTP_HOST = Deno.env.get("SMTP_HOST") ?? "";
+const SMTP_PORT = Number(Deno.env.get("SMTP_PORT") ?? "465");
+const SMTP_USER = Deno.env.get("SMTP_USER") ?? "hello@savereats.com";
+const SMTP_PASS = Deno.env.get("SMTP_PASS") ?? "";
 const BREVO_API_KEY = Deno.env.get("BREVO_API_KEY") ?? "";
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
 const FROM_NAME = Deno.env.get("SMTP_FROM_NAME") ?? "SaverEats";
-const FROM_EMAIL = Deno.env.get("SMTP_USER") ?? "hello@savereats.com";
+const FROM_EMAIL = SMTP_USER || "hello@savereats.com";
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -44,17 +44,18 @@ serve(async (req) => {
       emailHtml = buildTemplate(template, data);
     }
 
-    // Try Resend first, then Brevo as fallback
-    if (RESEND_API_KEY) {
+    // Priority: Hostinger SMTP -> Resend -> Brevo
+    if (SMTP_HOST && SMTP_USER && SMTP_PASS) {
+      return await sendViaSmtp({ to, subject, html: emailHtml, text });
+    } else if (RESEND_API_KEY) {
       return await sendViaResend({ to, subject, html: emailHtml, text });
     } else if (BREVO_API_KEY) {
       return await sendViaBrevo({ to, subject, html: emailHtml, text });
     } else {
-      // No API key set — log and return success (dev mode)
       console.log(`[DEV MODE] Email to ${to}: ${subject}`);
-      console.log("Set RESEND_API_KEY or BREVO_API_KEY secret to enable real emails");
+      console.log("Set SMTP_HOST/SMTP_USER/SMTP_PASS (or RESEND_API_KEY/BREVO_API_KEY) secret to enable real emails");
       return new Response(
-        JSON.stringify({ success: true, mode: "dev", message: "Email logged (no API key configured)" }),
+        JSON.stringify({ success: true, mode: "dev", message: "Email logged (no mail transport configured)" }),
         { status: 200, headers: { ...CORS_HEADERS, "Content-Type": "application/json" } }
       );
     }
@@ -66,6 +67,35 @@ serve(async (req) => {
     );
   }
 });
+
+// ─── Direct SMTP (Hostinger SSL 465 / STARTTLS 587) ──────────────────────────
+async function sendViaSmtp({ to, subject, html, text }: {
+  to: string; subject: string; html?: string; text?: string;
+}): Promise<Response> {
+  const transporter = nodemailer.createTransport({
+    host: SMTP_HOST,
+    port: SMTP_PORT,
+    secure: SMTP_PORT === 465,
+    auth: {
+      user: SMTP_USER,
+      pass: SMTP_PASS,
+    },
+  });
+
+  const info = await transporter.sendMail({
+    from: `"${FROM_NAME}" <${FROM_EMAIL}>`,
+    to,
+    subject,
+    html,
+    text: text ?? stripHtml(html ?? ""),
+  });
+
+  console.log(`Email sent via SMTP (${SMTP_HOST}) to ${to}: ${subject} (${info.messageId})`);
+  return new Response(
+    JSON.stringify({ success: true, transport: "smtp", messageId: info.messageId }),
+    { status: 200, headers: { ...CORS_HEADERS, "Content-Type": "application/json" } }
+  );
+}
 
 // ─── Resend.com API ──────────────────────────────────────────────────────────
 async function sendViaResend({ to, subject, html, text }: {

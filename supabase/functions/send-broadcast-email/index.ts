@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import nodemailer from "npm:nodemailer@6.9.16";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -9,10 +10,14 @@ const CORS_HEADERS = {
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 
+const SMTP_HOST = Deno.env.get("SMTP_HOST") ?? "";
+const SMTP_PORT = Number(Deno.env.get("SMTP_PORT") ?? "465");
+const SMTP_USER = Deno.env.get("SMTP_USER") ?? "hello@savereats.com";
+const SMTP_PASS = Deno.env.get("SMTP_PASS") ?? "";
 const BREVO_API_KEY = Deno.env.get("BREVO_API_KEY") ?? "";
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
 const FROM_NAME = Deno.env.get("SMTP_FROM_NAME") ?? "SaverEats";
-const FROM_EMAIL = Deno.env.get("SMTP_USER") ?? "hello@savereats.com";
+const FROM_EMAIL = SMTP_USER || "hello@savereats.com";
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -69,8 +74,10 @@ serve(async (req) => {
     const recipientsCount = profiles.length;
     console.log(`Sending broadcast to ${recipientsCount} recipients.`);
 
-    // If no real API key is configured, log and return success (Dev Mode / Test environment)
-    if (!RESEND_API_KEY && !BREVO_API_KEY) {
+    const hasSmtp = Boolean(SMTP_HOST && SMTP_USER && SMTP_PASS);
+
+    // If no real mail transport is configured, log and return success (Dev Mode)
+    if (!hasSmtp && !RESEND_API_KEY && !BREVO_API_KEY) {
       console.log(`[DEV MODE] Broadcast logged for ${recipientsCount} users: "${subject}"`);
       return new Response(
         JSON.stringify({ success: true, mode: "dev", count: recipientsCount, message: "Dev Mode: Broadcast logged successfully." }),
@@ -78,10 +85,27 @@ serve(async (req) => {
       );
     }
 
+    const smtpTransporter = hasSmtp
+      ? nodemailer.createTransport({
+          host: SMTP_HOST,
+          port: SMTP_PORT,
+          secure: SMTP_PORT === 465,
+          auth: { user: SMTP_USER, pass: SMTP_PASS },
+        })
+      : null;
+
     // Send emails
     const sendPromises = profiles.map(async (profile) => {
       try {
-        if (RESEND_API_KEY) {
+        if (smtpTransporter) {
+          await smtpTransporter.sendMail({
+            from: `"${FROM_NAME}" <${FROM_EMAIL}>`,
+            to: profile.email,
+            subject,
+            html: emailHtml,
+            text: emailText,
+          });
+        } else if (RESEND_API_KEY) {
           await sendViaResend({ to: profile.email, subject, html: emailHtml, text: emailText });
         } else {
           await sendViaBrevo({ to: profile.email, subject, html: emailHtml, text: emailText });
