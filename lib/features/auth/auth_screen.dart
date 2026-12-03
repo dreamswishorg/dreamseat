@@ -56,6 +56,8 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
   int _activeTab = 0;
   int _suStep = 0;
   bool _showReferralField = false;
+  String? _bannerMessage;
+  bool _bannerIsError = true;
 
   bool _isBiometricsAvailable = false;
   bool _isBiometricsEnabled = false;
@@ -89,6 +91,16 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
     );
     _fadeController.forward();
     _initBiometrics();
+    _emailController.addListener(_clearBannerOnInput);
+    _passwordController.addListener(_clearBannerOnInput);
+    _suEmailController.addListener(_clearBannerOnInput);
+    _suPasswordController.addListener(_clearBannerOnInput);
+  }
+
+  void _clearBannerOnInput() {
+    if (_bannerMessage != null && mounted) {
+      setState(() => _bannerMessage = null);
+    }
   }
 
   @override
@@ -259,7 +271,10 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
     if (_isPasswordLoginInProgress || _isBiometricLoginInProgress || _isLoading) return;
     if (!_signInKey.currentState!.validate()) return;
     _isPasswordLoginInProgress = true;
-    setState(() => _isLoading = true);
+    setState(() {
+      _bannerMessage = null;
+      _isLoading = true;
+    });
 
     final error = await ref.read(appStateProvider.notifier).signIn(
           identifier: _emailController.text.trim(),
@@ -636,31 +651,66 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
   }
 
   void _showSnackBar(String message, {bool isError = false}) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Row(
+    if (!mounted) return;
+    setState(() {
+      _bannerMessage = message;
+      _bannerIsError = isError;
+    });
+  }
+
+  Widget _buildInlineBanner() {
+    final msg = _bannerMessage;
+    if (msg == null || msg.isEmpty) return const SizedBox.shrink();
+    final isErr = _bannerIsError;
+    final bg = isErr ? const Color(0xFFFEF2F2) : AppTheme.lightGreenBg;
+    final border = isErr ? const Color(0xFFFCA5A5) : AppTheme.mintGreen;
+    final accent = isErr ? AppTheme.errorRed : AppTheme.primaryGreen;
+    final textColor = isErr ? const Color(0xFF991B1B) : AppTheme.deepGreen;
+
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpace.md),
+      child: AnimatedContainer(
+        duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : AppMotion.base,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: AppRadius.rMd,
+          border: Border.all(color: border),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(
-              isError
-                  ? Icons.error_outline_rounded
-                  : Icons.check_circle_outline_rounded,
-              color: AppTheme.pureWhite,
-              size: 20,
+            Padding(
+              padding: const EdgeInsets.only(top: 1),
+              child: Icon(
+                isErr ? Icons.error_outline_rounded : Icons.check_circle_outline_rounded,
+                color: accent,
+                size: 18,
+              ),
             ),
-            const SizedBox(width: AppSpace.md),
+            const SizedBox(width: 10),
             Expanded(
               child: Text(
-                message,
-                style: const TextStyle(
-                    fontWeight: FontWeight.w600, color: AppTheme.pureWhite),
+                msg,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: textColor,
+                  height: 1.35,
+                ),
+              ),
+            ),
+            const SizedBox(width: 6),
+            InkWell(
+              onTap: () => setState(() => _bannerMessage = null),
+              borderRadius: BorderRadius.circular(999),
+              child: Padding(
+                padding: const EdgeInsets.all(2),
+                child: Icon(Icons.close_rounded, size: 16, color: accent),
               ),
             ),
           ],
         ),
-        backgroundColor: isError ? AppTheme.errorRed : AppTheme.primaryGreen,
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: AppRadius.rMd),
-        margin: const EdgeInsets.symmetric(horizontal: AppSpace.gutter, vertical: AppSpace.md),
       ),
     );
   }
@@ -689,6 +739,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _buildTabSwitch(),
+          _buildInlineBanner(),
           const SizedBox(height: AppSpace.xl),
           _buildFormSwitcher(register: wide ? _buildWideRegisterForm : _buildRegisterForm),
         ],
@@ -703,6 +754,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
       onChanged: (i) => setState(() {
         _activeTab = i;
         _suStep = 0;
+        _bannerMessage = null;
       }),
     );
   }

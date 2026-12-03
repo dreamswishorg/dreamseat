@@ -17,6 +17,17 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
   final _emailController = TextEditingController();
   bool _isLoading = false;
   bool _isSuccess = false;
+  String? _errorMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    _emailController.addListener(() {
+      if (_errorMessage != null && mounted) {
+        setState(() => _errorMessage = null);
+      }
+    });
+  }
 
   @override
   void dispose() {
@@ -28,6 +39,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     setState(() {
+      _errorMessage = null;
       _isLoading = true;
     });
 
@@ -42,12 +54,9 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     });
 
     if (error != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(error.replaceAll('AuthException: ', '').trim()),
-          backgroundColor: AppTheme.errorRed,
-        ),
-      );
+      setState(() {
+        _errorMessage = error.replaceAll('AuthException: ', '').trim();
+      });
     } else {
       setState(() {
         _isSuccess = true;
@@ -91,6 +100,38 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             subtitle:
                 'Enter the email address associated with your account and we\'ll send you instructions to reset your password.',
           ),
+          if (_errorMessage != null) ...[
+            const SizedBox(height: AppSpace.lg),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFEF2F2),
+                borderRadius: AppRadius.rMd,
+                border: Border.all(color: const Color(0xFFFCA5A5)),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.only(top: 1),
+                    child: Icon(Icons.error_outline_rounded, color: AppTheme.errorRed, size: 18),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      _errorMessage!,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF991B1B),
+                        height: 1.35,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: AppSpace.x3),
           DsTextField(
             controller: _emailController,
