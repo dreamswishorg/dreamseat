@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -11,6 +12,10 @@ import '../../services/location_service.dart';
 import '../auth/welcome_screen.dart';
 import '../common/help_support_screen.dart';
 import '../common/legal_screens.dart';
+import '../common/notification_screen.dart';
+import '../customer/avatar_picker.dart';
+import '../customer/customer_settings_screen.dart';
+import '../customer/privacy_security_screen.dart';
 import 'rider_delivery_screen.dart';
 import 'rider_pending_screen.dart';
 
@@ -29,6 +34,8 @@ class _RiderDashboardScreenState extends ConsumerState<RiderDashboardScreen> {
   int _tripsFilter = 0; // 0: Available, 1: Active
   bool _isTogglingOnline = false;
   bool _isRefreshing = false;
+  bool _isUploadingAvatar = false;
+  Uint8List? _localAvatarBytes;
   LatLng _riderLocation = _kAccra;
 
   @override
@@ -1108,18 +1115,24 @@ class _RiderDashboardScreenState extends ConsumerState<RiderDashboardScreen> {
     required int completedCount,
     required double totalEarnings,
   }) {
-    final initials = user.name.trim().isNotEmpty
-        ? user.name.trim().split(' ').map((p) => p.isNotEmpty ? p[0] : '').take(2).join().toUpperCase()
-        : 'R';
-
     return SafeArea(
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
         children: [
-          const Text('Courier Account', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: AppTheme.charcoal, letterSpacing: -0.6)),
+          Row(
+            children: [
+              const Text('Courier Account', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: AppTheme.charcoal, letterSpacing: -0.6)),
+              const Spacer(),
+              IconButton(
+                tooltip: 'Notifications',
+                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const NotificationScreen())),
+                icon: const Icon(Icons.notifications_none_rounded, color: AppTheme.charcoal),
+              ),
+            ],
+          ),
           const SizedBox(height: 16),
 
-          // Courier identity card
+          // Courier identity card with profile photo upload
           Container(
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
@@ -1128,10 +1141,22 @@ class _RiderDashboardScreenState extends ConsumerState<RiderDashboardScreen> {
             ),
             child: Row(
               children: [
-                CircleAvatar(
-                  radius: 28,
-                  backgroundColor: AppTheme.limeAccent,
-                  child: Text(initials, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: AppTheme.deepGreen)),
+                DsAvatar(
+                  name: user.name,
+                  url: user.avatarUrl,
+                  bytes: _localAvatarBytes,
+                  size: 68,
+                  busy: _isUploadingAvatar,
+                  onEdit: () => changeProfilePhoto(
+                    context,
+                    ref,
+                    onBusy: (v) {
+                      if (mounted) setState(() => _isUploadingAvatar = v);
+                    },
+                    onPreview: (b) {
+                      if (mounted) setState(() => _localAvatarBytes = b);
+                    },
+                  ),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -1181,6 +1206,46 @@ class _RiderDashboardScreenState extends ConsumerState<RiderDashboardScreen> {
                   const Divider(height: 20),
                   _accountInfoRow(Icons.badge_outlined, 'Verification ID', user.licenseNumber),
                 ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+
+          // Account Management (Profile, Password, Security, Notifications)
+          Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: AppTheme.hairline),
+            ),
+            child: Column(
+              children: [
+                _accountTile(
+                  icon: Icons.settings_outlined,
+                  iconBg: AppTheme.lightGreenBg,
+                  iconColor: AppTheme.primaryGreen,
+                  title: 'Account Settings',
+                  subtitle: 'Edit name, phone / MoMo number, preferences',
+                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerSettingsScreen())),
+                ),
+                const Divider(height: 1, indent: 60),
+                _accountTile(
+                  icon: Icons.lock_outline_rounded,
+                  iconBg: const Color(0xFFEFF6FF),
+                  iconColor: const Color(0xFF2563EB),
+                  title: 'Password & Security',
+                  subtitle: 'Update password, Face ID / Fingerprint, privacy',
+                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PrivacySecurityScreen())),
+                ),
+                const Divider(height: 1, indent: 60),
+                _accountTile(
+                  icon: Icons.notifications_outlined,
+                  iconBg: const Color(0xFFF3E8FF),
+                  iconColor: const Color(0xFF7C3AED),
+                  title: 'Notifications',
+                  subtitle: 'Dispatch alerts & payout updates',
+                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const NotificationScreen())),
+                ),
               ],
             ),
           ),
