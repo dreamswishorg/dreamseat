@@ -554,13 +554,13 @@ class _LoyaltyReferralScreenState extends ConsumerState<LoyaltyReferralScreen> w
           DsIconBadge(icon: Icons.card_giftcard_rounded, tone: DsTone.dark, size: 64),
           SizedBox(height: AppSpace.lg),
           Text(
-            'Share & Earn Dream Points',
+            'Share & Earn SaverPoints',
             textAlign: TextAlign.center,
             style: TextStyle(color: AppTheme.pureWhite, fontWeight: FontWeight.w800, fontSize: 22, letterSpacing: -0.5),
           ),
           SizedBox(height: AppSpace.sm),
           Text(
-            'Invite your friends to rescue surplus food with SaverEats. When they sign up with your code, they get 50 Dream Points + credit, and you earn 100 Dream Points!',
+            'Invite your friends to rescue surplus food with SaverEats. When they sign up with your code, they get 50 SaverPoints + credit, and you earn 100 SaverPoints!',
             textAlign: TextAlign.center,
             style: TextStyle(color: AppTheme.mintGreen, fontSize: 14.5, height: 1.5),
           ),
@@ -585,7 +585,7 @@ class _LoyaltyReferralScreenState extends ConsumerState<LoyaltyReferralScreen> w
               const SizedBox(width: AppSpace.md),
               _buildStepMiniCard('2', 'Rescue', 'Friend joins & orders'),
               const SizedBox(width: AppSpace.md),
-              _buildStepMiniCard('3', 'Earn', 'Both get Dream Points!'),
+              _buildStepMiniCard('3', 'Earn', 'Both get SaverPoints!'),
             ],
           ),
         ),
@@ -644,7 +644,7 @@ class _LoyaltyReferralScreenState extends ConsumerState<LoyaltyReferralScreen> w
                 icon: Icons.share_rounded,
                 onPressed: () {
                   Clipboard.setData(ClipboardData(
-                    text: 'Join SaverEats with my code $referralCode to get 50 Dream Points + discount on your first food rescue package!\nhttps://savereats.com',
+                    text: 'Join SaverEats with my code $referralCode to get 50 SaverPoints + discount on your first food rescue package!\nhttps://savereats.com',
                   ));
                   AppToast.success(context, 'Invite message copied! Ready to paste in WhatsApp.');
                 },

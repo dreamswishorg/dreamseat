@@ -118,7 +118,7 @@ class _CustomerProfileScreenState extends ConsumerState<CustomerProfileScreen> {
                       ),
                       child: Row(
                         children: [
-                          Expanded(child: _heroStat('Dream points', '$points', CrossAxisAlignment.start)),
+                          Expanded(child: _heroStat('SaverPoints', '$points', CrossAxisAlignment.start)),
                           Container(width: 1, height: 36, color: AppTheme.pureWhite.withValues(alpha: 0.18)),
                           Expanded(child: _heroStat('Referral code', referral, CrossAxisAlignment.end, spaced: true)),
                         ],

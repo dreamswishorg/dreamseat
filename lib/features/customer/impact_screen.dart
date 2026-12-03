@@ -256,7 +256,7 @@ class ImpactScreen extends ConsumerWidget {
               ),
               const SizedBox(height: AppSpace.md),
               DsButton(
-                label: 'Invite friends & earn Dream Points',
+                label: 'Invite friends & earn SaverPoints',
                 icon: Icons.card_giftcard_rounded,
                 variant: DsButtonVariant.secondary,
                 onPressed: () => _showReferralShareSheet(context, ref, appState, mealsCount, co2Kg),
@@ -319,7 +319,7 @@ class ImpactScreen extends ConsumerWidget {
         : 'REF-${user?.id.shortId(6).toUpperCase() ?? "DREAM"}';
 
     final inviteMessage =
-        "🌱 I've rescued $mealsCount surplus meals and saved ${co2Kg.toStringAsFixed(1)}kg CO₂ on SaverEats Ghana! Join the movement and get 50 Dream Points + GH₵15 credit on your first meal rescue with my referral code: $referralCode\n\nhttps://savereats.com";
+        "🌱 I've rescued $mealsCount surplus meals and saved ${co2Kg.toStringAsFixed(1)}kg CO₂ on SaverEats Ghana! Join the movement and get 50 SaverPoints + GH₵15 credit on your first meal rescue with my referral code: $referralCode\n\nhttps://savereats.com";
 
     showModalBottomSheet(
       context: context,
@@ -349,7 +349,7 @@ class ImpactScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: AppSpace.sm),
                 const Text(
-                  'Invite friends to rescue surplus meals! When someone uses your referral code, they receive 50 Dream Points + GH₵15 credit, and you earn 100 Dream Points!',
+                  'Invite friends to rescue surplus meals! When someone uses your referral code, they receive 50 SaverPoints + GH₵15 credit, and you earn 100 SaverPoints!',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 14, color: AppTheme.mutedGrey, height: 1.45),
                 ),
