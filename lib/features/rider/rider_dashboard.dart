@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_cancellable_tile_provider/flutter_map_cancellable_tile_provider.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 import '../../core/theme.dart';
 import '../../core/ds_kit.dart';
@@ -37,11 +39,47 @@ class _RiderDashboardScreenState extends ConsumerState<RiderDashboardScreen> {
   bool _isUploadingAvatar = false;
   Uint8List? _localAvatarBytes;
   LatLng _riderLocation = _kAccra;
+  bool _hasLiveGpsFix = false;
+  StreamSubscription<Position>? _positionSub;
+  DateTime? _lastLocationSyncAt;
 
   @override
   void initState() {
     super.initState();
-    _locateRider();
+    _initLocationAndTracking();
+  }
+
+  @override
+  void dispose() {
+    _positionSub?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _initLocationAndTracking() async {
+    final user = ref.read(appStateProvider).currentUser;
+    if (user?.isOnline == true) {
+      // Already online from previous session — verify GPS and resume live stream
+      final res = await LocationService().getPositionWithStatus();
+      if (!mounted) return;
+      if (res.status == 'success' && res.position != null) {
+        final pos = res.position!;
+        final next = LatLng(pos.latitude, pos.longitude);
+        setState(() {
+          _riderLocation = next;
+          _hasLiveGpsFix = true;
+        });
+        if (_selectedNav == 0) {
+          _mapController.move(next, 14.8);
+        }
+        await ref.read(appStateProvider.notifier).setRiderOnline(true, lat: pos.latitude, lng: pos.longitude);
+        _startLiveTracking();
+      } else {
+        // Location revoked while closed — take rider offline safely
+        await ref.read(appStateProvider.notifier).setRiderOnline(false);
+      }
+    } else {
+      await _locateRider();
+    }
   }
 
   Future<void> _locateRider() async {
@@ -49,12 +87,105 @@ class _RiderDashboardScreenState extends ConsumerState<RiderDashboardScreen> {
       final pos = await LocationService().getCurrentPosition();
       if (pos != null && mounted) {
         final next = LatLng(pos.latitude, pos.longitude);
-        setState(() => _riderLocation = next);
+        setState(() {
+          _riderLocation = next;
+          _hasLiveGpsFix = true;
+        });
         if (_selectedNav == 0) {
-          _mapController.move(next, 14.2);
+          _mapController.move(next, 14.5);
         }
       }
     } catch (_) {}
+  }
+
+  void _startLiveTracking() {
+    _positionSub?.cancel();
+    _positionSub = Geolocator.getPositionStream(
+      locationSettings: const LocationSettings(
+        accuracy: LocationAccuracy.high,
+        distanceFilter: 15, // emit whenever rider moves >= 15 meters
+      ),
+    ).listen((pos) {
+      if (!mounted) return;
+      final next = LatLng(pos.latitude, pos.longitude);
+      setState(() {
+        _riderLocation = next;
+        _hasLiveGpsFix = true;
+      });
+      if (_selectedNav == 0) {
+        try {
+          _mapController.move(next, _mapController.camera.zoom);
+        } catch (_) {}
+      }
+      // Throttle live Supabase GPS updates to at most once every 8 seconds
+      final now = DateTime.now();
+      if (_lastLocationSyncAt == null || now.difference(_lastLocationSyncAt!).inSeconds >= 8) {
+        _lastLocationSyncAt = now;
+        ref.read(appStateProvider.notifier).setRiderOnline(
+              true,
+              lat: pos.latitude,
+              lng: pos.longitude,
+            );
+      }
+    }, onError: (_) {});
+  }
+
+  void _stopLiveTracking() {
+    _positionSub?.cancel();
+    _positionSub = null;
+  }
+
+  Future<void> _showLocationRequiredDialog(String status) async {
+    if (!mounted) return;
+    final isGpsOff = status == 'gps_disabled';
+    final isDeniedForever = status == 'permission_denied_forever';
+
+    final title = isGpsOff ? 'Turn On Device GPS' : 'Live Location Required';
+    final body = isGpsOff
+        ? 'Please turn on your phone\'s Location / GPS services before going online so SaverEats can dispatch nearby meals and track deliveries live.'
+        : isDeniedForever
+            ? 'Location permission is blocked in your phone settings. Enable Location access for SaverEats to go online and receive delivery dispatches.'
+            : 'SaverEats needs your live GPS location while you\'re online so we can assign nearby pickups and show live delivery tracking.';
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+        icon: const Icon(Icons.location_on_rounded, color: AppTheme.primaryGreen, size: 42),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
+        content: Text(body, textAlign: TextAlign.center, style: const TextStyle(fontSize: 13.5, height: 1.45, color: AppTheme.charcoal)),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Not Now'),
+          ),
+          ElevatedButton(
+            onPressed: () async {
+              Navigator.pop(ctx);
+              if (isGpsOff) {
+                await Geolocator.openLocationSettings();
+              } else if (isDeniedForever) {
+                await Geolocator.openAppSettings();
+              } else {
+                await _toggleOnline(true);
+              }
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.deepGreen,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            ),
+            child: Text(
+              isGpsOff
+                  ? 'Open GPS Settings'
+                  : (isDeniedForever ? 'Open App Settings' : 'Allow Location'),
+              style: const TextStyle(fontWeight: FontWeight.w800),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<void> _refreshAll() async {
@@ -71,9 +202,34 @@ class _RiderDashboardScreenState extends ConsumerState<RiderDashboardScreen> {
     if (_isTogglingOnline) return;
     setState(() => _isTogglingOnline = true);
     try {
-      await ref.read(appStateProvider.notifier).setRiderOnline(value);
       if (value) {
+        // Gate: Require live GPS permission & coordinates before going online
+        final locResult = await LocationService().getPositionWithStatus();
+        if (!mounted) return;
+        if (locResult.status != 'success' || locResult.position == null) {
+          await _showLocationRequiredDialog(locResult.status);
+          return;
+        }
+        final pos = locResult.position!;
+        final next = LatLng(pos.latitude, pos.longitude);
+        setState(() {
+          _riderLocation = next;
+          _hasLiveGpsFix = true;
+        });
+        if (_selectedNav == 0) {
+          _mapController.move(next, 14.8);
+        }
+        await ref.read(appStateProvider.notifier).setRiderOnline(
+              true,
+              lat: pos.latitude,
+              lng: pos.longitude,
+            );
+        _lastLocationSyncAt = DateTime.now();
+        _startLiveTracking();
         await ref.read(appStateProvider.notifier).refreshOrders();
+      } else {
+        _stopLiveTracking();
+        await ref.read(appStateProvider.notifier).setRiderOnline(false);
       }
     } finally {
       if (mounted) setState(() => _isTogglingOnline = false);
@@ -724,17 +880,19 @@ class _RiderDashboardScreenState extends ConsumerState<RiderDashboardScreen> {
                 child: const Icon(Icons.radar_rounded, color: AppTheme.primaryGreen, size: 24),
               ),
               const SizedBox(width: 12),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    const Text(
                       "You're online",
                       style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppTheme.deepGreen),
                     ),
                     Text(
-                      'Finding nearby delivery requests in Accra…',
-                      style: TextStyle(fontSize: 12.5, color: AppTheme.mutedGrey, fontWeight: FontWeight.w600),
+                      _hasLiveGpsFix
+                          ? 'Live GPS active • Finding nearby requests…'
+                          : 'Finding nearby delivery requests…',
+                      style: const TextStyle(fontSize: 12.5, color: AppTheme.mutedGrey, fontWeight: FontWeight.w600),
                     ),
                   ],
                 ),
