@@ -1067,7 +1067,7 @@ class _RiderApprovalCard extends StatelessWidget {
                 ),
                 if (rider.licenseNumber.isNotEmpty)
                   Text(
-                    "License / Ghana Card: ${rider.licenseNumber}",
+                    "ID & License: ${rider.licenseNumber}",
                     style: const TextStyle(fontSize: 11, color: AppTheme.mutedGrey),
                   ),
               ],

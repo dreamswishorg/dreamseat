@@ -44,6 +44,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
   final _suBizNameController = TextEditingController();
   final _suBizDescController = TextEditingController();
   final _suBizAddressController = TextEditingController();
+  final _suGhanaCardController = TextEditingController();
   final _suLicenseController = TextEditingController();
 
   String _suRole = 'customer';
@@ -105,6 +106,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
     _suBizNameController.dispose();
     _suBizDescController.dispose();
     _suBizAddressController.dispose();
+    _suGhanaCardController.dispose();
     _suLicenseController.dispose();
     super.dispose();
   }
@@ -521,7 +523,14 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
               _suRole == 'merchant' ? _suBizDescController.text.trim() : null,
           businessCategory: _suRole == 'merchant' ? _suBizCategory : null,
           vehicleType: _suRole == 'rider' ? _suVehicleType : null,
-          licenseNumber: _suRole == 'rider' ? _suLicenseController.text.trim() : null,
+          licenseNumber: _suRole == 'rider'
+              ? [
+                  if (_suGhanaCardController.text.trim().isNotEmpty)
+                    'Ghana Card: ${_suGhanaCardController.text.trim()}',
+                  if (_suLicenseController.text.trim().isNotEmpty)
+                    'Driver License: ${_suLicenseController.text.trim()}',
+                ].join(' | ')
+              : null,
         );
 
     if (!mounted) return;
@@ -724,13 +733,73 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
     );
   }
 
-  Widget _footerNote() {
-    return const Text(
-      'By continuing, you agree to our Terms of Service & Privacy Policy',
-      textAlign: TextAlign.center,
-      style: TextStyle(fontSize: 12.5, color: AppTheme.mutedGrey, height: 1.5),
+  /// "Terms of Service" and "Privacy Policy" as real, tappable links.
+  /// Shared by the footer note and the sign-up consent checkbox.
+  Widget _legalLinks({required TextStyle body, required TextStyle link, WrapAlignment alignment = WrapAlignment.start}) {
+    Widget linkText(String text, Widget screen) => Semantics(
+          link: true,
+          child: InkWell(
+            borderRadius: AppRadius.rSm,
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => screen)),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpace.md, horizontal: AppSpace.xxs),
+              child: Text(text, style: link),
+            ),
+          ),
+        );
+    return Wrap(
+      alignment: alignment,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Text('I agree to the ', style: body),
+        linkText('Terms of Service', const TermsOfServiceScreen()),
+        Text(' and ', style: body),
+        linkText('Privacy Policy', const PrivacyPolicyScreen()),
+      ],
     );
   }
+
+  Widget _footerNote() {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Text(
+          'By continuing, you agree to our',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 12.5, color: AppTheme.mutedGrey, height: 1.5),
+        ),
+        Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            _footerLink('Terms of Service', const TermsOfServiceScreen()),
+            const Text(' & ', style: TextStyle(fontSize: 12.5, color: AppTheme.mutedGrey)),
+            _footerLink('Privacy Policy', const PrivacyPolicyScreen()),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _footerLink(String text, Widget screen) => Semantics(
+        link: true,
+        child: InkWell(
+          borderRadius: AppRadius.rSm,
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => screen)),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpace.md, horizontal: AppSpace.xs),
+            child: Text(
+              text,
+              style: const TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w800,
+                color: AppTheme.primaryGreen,
+                decoration: TextDecoration.underline,
+              ),
+            ),
+          ),
+        ),
+      );
 
   Widget _formHeading(String title, String subtitle) {
     final text = Theme.of(context).textTheme;
@@ -759,8 +828,6 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
           _formHeading('Create your account', 'Pick your role and get started in under a minute.'),
           const SizedBox(height: AppSpace.lg),
           _buildRoleSelectorBar(compact: false),
-          const SizedBox(height: AppSpace.md),
-          _buildRolePerkBanner(),
           const SizedBox(height: AppSpace.xl),
 
           // Section 01 — Contact / Account owner details
@@ -795,8 +862,11 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                       hint: '0245678901',
                       icon: Icons.phone_outlined,
                       keyboardType: TextInputType.phone,
-                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                      validator: _required('Phone required'),
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                        LengthLimitingTextInputFormatter(10),
+                      ],
+                      validator: _phoneValidator,
                     ),
                   ]
                 : isRider
@@ -824,8 +894,11 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                           hint: '0245678901',
                           icon: Icons.phone_outlined,
                           keyboardType: TextInputType.phone,
-                          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                          validator: _required('Phone number required'),
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                            LengthLimitingTextInputFormatter(10),
+                          ],
+                          validator: _phoneValidator,
                         ),
                       ]
                     : [
@@ -843,7 +916,10 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                             hint: '0245678901',
                             icon: Icons.phone_outlined,
                             keyboardType: TextInputType.phone,
-                            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly,
+                              LengthLimitingTextInputFormatter(10),
+                            ],
                             validator: _phoneValidator,
                           ),
                         ),
@@ -907,12 +983,25 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                     onChanged: (v) => setState(() => _suVehicleType = v),
                   ),
                   _buildInputField(
-                    controller: _suLicenseController,
-                    label: 'Driver License / Ghana Card PIN',
+                    controller: _suGhanaCardController,
+                    label: 'Ghana Card Number',
                     hint: 'e.g. GHA-123456789-0',
-                    icon: Icons.badge_outlined,
-                    validator: _required('ID or license is required'),
+                    icon: Icons.credit_card_outlined,
+                    textCapitalization: TextCapitalization.characters,
+                    validator: _required('Ghana Card Number is required'),
                   ),
+                ),
+                _buildInputField(
+                  controller: _suLicenseController,
+                  label: _suVehicleType == 'Bicycle'
+                      ? "Driver's License Number (Optional)"
+                      : "Driver's License Number",
+                  hint: 'e.g. DL-12345678',
+                  icon: Icons.badge_outlined,
+                  textCapitalization: TextCapitalization.characters,
+                  validator: _suVehicleType == 'Bicycle'
+                      ? null
+                      : _required("Driver's License Number is required"),
                 ),
               ],
             ),
@@ -952,164 +1041,29 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
   // ── Redesigned Registration Building Blocks ────────────────────────────────
 
   Widget _buildRoleSelectorBar({required bool compact}) {
-    final roles = [
-      (id: 'customer', label: 'Customer Account', short: 'Customer', icon: Icons.shopping_bag_outlined),
-      (id: 'merchant', label: 'Merchant Partner', short: 'Merchant Partner', icon: Icons.storefront_outlined),
-      (id: 'rider', label: 'Courier / Rider Partner', short: 'Courier / Rider Partner', icon: Icons.two_wheeler_rounded),
+    const roles = [
+      (id: 'customer', title: 'Customer', icon: Icons.shopping_bag_outlined, perk: 'Rescue meals at up to 70% off near you.'),
+      (id: 'merchant', title: 'Merchant Partner', icon: Icons.storefront_outlined, perk: 'Turn daily surplus into revenue.'),
+      (id: 'rider', title: 'Courier / Rider Partner', icon: Icons.two_wheeler_rounded, perk: 'Flexible earnings delivering rescued meals.'),
     ];
-
-    return Container(
-      padding: const EdgeInsets.all(5),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF1F5F2),
-        borderRadius: AppRadius.rLg,
-        border: Border.all(color: AppTheme.hairline),
-      ),
-      child: Row(
-        children: [
-          for (var i = 0; i < roles.length; i++) ...[
-            if (i > 0) const SizedBox(width: 5),
-            Expanded(
-              child: _roleSegmentButton(
-                role: roles[i].id,
-                label: compact ? roles[i].short : roles[i].label,
-                icon: roles[i].icon,
-                compact: compact,
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _roleSegmentButton({
-    required String role,
-    required String label,
-    required IconData icon,
-    required bool compact,
-  }) {
-    final selected = _suRole == role;
-    return Semantics(
-      button: true,
-      selected: selected,
-      label: label,
-      child: GestureDetector(
-        onTap: () => setState(() {
-          _suRole = role;
-          _suStep = 0;
-        }),
-        child: AnimatedContainer(
-          duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : AppMotion.base,
-          padding: EdgeInsets.symmetric(
-            horizontal: compact ? 6 : 10,
-            vertical: compact ? 10 : 12,
-          ),
-          decoration: BoxDecoration(
-            color: selected ? AppTheme.deepGreen : Colors.transparent,
-            borderRadius: BorderRadius.circular(11),
-            boxShadow: selected
-                ? [
-                    BoxShadow(
-                      color: AppTheme.deepGreen.withValues(alpha: 0.18),
-                      blurRadius: 8,
-                      offset: const Offset(0, 3),
-                    ),
-                  ]
-                : null,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                icon,
-                size: compact ? 18 : 20,
-                color: selected ? AppTheme.limeAccent : AppTheme.mutedGrey,
-              ),
-              const SizedBox(height: 5),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: compact ? 11 : 12,
-                  fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
-                  color: selected ? Colors.white : AppTheme.charcoal,
-                  height: 1.2,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildRolePerkBanner() {
-    final (IconData icon, String title, String subtitle) = switch (_suRole) {
-      'merchant' => (
-          Icons.trending_up_rounded,
-          'Turn daily surplus into revenue',
-          'List surplus bags in seconds and reach local buyers.',
-        ),
-      'rider' => (
-          Icons.bolt_rounded,
-          'Flexible earnings across Accra',
-          'Accept nearby meal rescue deliveries and get paid fast.',
-        ),
-      _ => (
-          Icons.eco_rounded,
-          'Rescue meals at up to 70% off',
-          'Discover fresh surplus bags from top spots near you.',
-        ),
-    };
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-      decoration: BoxDecoration(
-        color: AppTheme.lightGreenBg,
-        borderRadius: AppRadius.rMd,
-        border: Border.all(color: AppTheme.mintGreen.withValues(alpha: 0.7)),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 34,
-            height: 34,
-            decoration: BoxDecoration(
-              color: AppTheme.primaryGreen.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(icon, size: 18, color: AppTheme.primaryGreen),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
-                    color: AppTheme.deepGreen,
-                  ),
-                ),
-                const SizedBox(height: 1),
-                Text(
-                  subtitle,
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    color: AppTheme.deepGreen.withValues(alpha: 0.78),
-                    height: 1.3,
-                  ),
-                ),
-              ],
-            ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < roles.length; i++) ...[
+          if (i > 0) const SizedBox(height: AppSpace.sm),
+          DsChoiceTile(
+            icon: roles[i].icon,
+            title: roles[i].title,
+            subtitle: roles[i].perk,
+            selected: _suRole == roles[i].id,
+            compact: compact,
+            onTap: () => setState(() {
+              _suRole = roles[i].id;
+              _suStep = 0;
+            }),
           ),
         ],
-      ),
+      ],
     );
   }
 
@@ -1247,7 +1201,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
   String? _phoneValidator(String? v) {
     if (v == null || v.trim().isEmpty) return 'Phone number is required';
     final digits = v.replaceAll(RegExp(r'[^0-9]'), '');
-    if (digits.length < 9 || digits.length > 12) return 'Enter a valid phone number';
+    if (digits.length != 10) return 'Enter a 10-digit mobile number';
     return null;
   }
 
@@ -1492,8 +1446,6 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
           // Step 1: Compact 3-role segmented selector + perk banner
           if (_suStep == 0) ...[
             _buildRoleSelectorBar(compact: true),
-            const SizedBox(height: AppSpace.md),
-            _buildRolePerkBanner(),
             const SizedBox(height: AppSpace.lg),
           ] else ...[
             // Step 2: Compact active-role summary pill with quick role switch
@@ -1506,7 +1458,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
               ),
               child: Row(
                 children: [
-                  Icon(roleIcon, size: 17, color: AppTheme.primaryGreen),
+                  Icon(roleIcon, size: 18, color: AppTheme.primaryGreen),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -1585,9 +1537,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
 
   Widget _buildRegisterStepContent() {
     final List<Widget> fields;
-    final IconData sectionIcon;
     if (_suRole == 'customer') {
-      sectionIcon = _suStep == 0 ? Icons.person_outline_rounded : Icons.shield_outlined;
       fields = _suStep == 0
           ? [
               _buildInputField(
@@ -1611,14 +1561,16 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                 hint: '0245678901',
                 icon: Icons.phone_android_rounded,
                 keyboardType: TextInputType.phone,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                  LengthLimitingTextInputFormatter(10),
+                ],
                 validator: _phoneValidator,
               ),
               _referralField(),
             ]
           : [_passwordField(), _confirmField(), _buildPasswordStrengthBar(), _buildTermsCheckbox()];
     } else if (_suRole == 'merchant') {
-      sectionIcon = _suStep == 0 ? Icons.badge_outlined : Icons.storefront_outlined;
       fields = _suStep == 0
           ? [
               _buildInputField(
@@ -1642,8 +1594,11 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                 hint: '0245678901',
                 icon: Icons.phone_android_rounded,
                 keyboardType: TextInputType.phone,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                validator: _required('Phone number required'),
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                  LengthLimitingTextInputFormatter(10),
+                ],
+                validator: _phoneValidator,
               ),
               _passwordField(),
               _confirmField(),
@@ -1676,7 +1631,6 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
               _buildTermsCheckbox(),
             ];
     } else {
-      sectionIcon = _suStep == 0 ? Icons.person_outline_rounded : Icons.two_wheeler_rounded;
       fields = _suStep == 0
           ? [
               _buildInputField(
@@ -1700,8 +1654,11 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                 hint: '0245678901',
                 icon: Icons.phone_android_rounded,
                 keyboardType: TextInputType.phone,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                validator: _required('Phone number required for delivery alerts'),
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                  LengthLimitingTextInputFormatter(10),
+                ],
+                validator: _phoneValidator,
               ),
             ]
           : [
@@ -1714,11 +1671,24 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                 onChanged: (v) => setState(() => _suVehicleType = v),
               ),
               _buildInputField(
-                controller: _suLicenseController,
-                label: 'Driver License / Ghana Card PIN',
+                controller: _suGhanaCardController,
+                label: 'Ghana Card Number',
                 hint: 'e.g. GHA-123456789-0',
+                icon: Icons.credit_card_outlined,
+                textCapitalization: TextCapitalization.characters,
+                validator: _required('Ghana Card Number is required'),
+              ),
+              _buildInputField(
+                controller: _suLicenseController,
+                label: _suVehicleType == 'Bicycle'
+                    ? "Driver's License Number (Optional)"
+                    : "Driver's License Number",
+                hint: 'e.g. DL-12345678',
                 icon: Icons.badge_outlined,
-                validator: _required('ID or license is required'),
+                textCapitalization: TextCapitalization.characters,
+                validator: _suVehicleType == 'Bicycle'
+                    ? null
+                    : _required("Driver's License Number is required"),
               ),
               _passwordField(),
               _confirmField(),
@@ -1726,11 +1696,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
               _buildTermsCheckbox(),
             ];
     }
-    return _formSectionCard(
-      stepNumber: '0${_suStep + 1}',
-      title: _registerStepLabel(),
-      icon: sectionIcon,
-      children: fields,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: _spaced(fields, gap: AppSpace.md),
     );
   }
 
@@ -1742,14 +1710,6 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
       color: AppTheme.primaryGreen,
       decoration: TextDecoration.underline,
     );
-    Widget linkText(String text, Widget screen) => InkWell(
-          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => screen)),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: AppSpace.sm),
-            child: Text(text, style: link),
-          ),
-        );
-
     return AnimatedContainer(
       duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : AppMotion.base,
       padding: const EdgeInsets.symmetric(horizontal: AppSpace.sm, vertical: AppSpace.xs),
@@ -1766,15 +1726,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
             onChanged: (val) => setState(() => _agreeToTerms = val ?? false),
           ),
           Expanded(
-            child: Wrap(
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                const Text('I agree to the ', style: body),
-                linkText('Terms of Service', const TermsOfServiceScreen()),
-                const Text(' and ', style: body),
-                linkText('Privacy Policy', const PrivacyPolicyScreen()),
-              ],
-            ),
+            child: _legalLinks(body: body, link: link),
           ),
         ],
       ),
