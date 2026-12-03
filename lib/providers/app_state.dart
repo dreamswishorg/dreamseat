@@ -598,6 +598,13 @@ class AppStateManager extends Notifier<AppState> {
         licenseNumber: licenseNumber,
       );
       if (error == 'needs_confirmation') {
+        if (email.isNotEmpty) {
+          unawaited(
+            NotificationService()
+                .sendWelcomeEmail(email: email, name: name)
+                .catchError((_) {}),
+          );
+        }
         state = state.copyWith(isLoading: false);
         return 'needs_confirmation';
       }
@@ -1290,6 +1297,38 @@ class AppStateManager extends Notifier<AppState> {
           'orderId': order.id,
         },
       );
+
+      // Also send Order Status Update email to customer
+      try {
+        final custProfile = await _supa.fetchProfile(order.customerId);
+        final custEmail = custProfile?.email.trim() ?? '';
+        if (custEmail.isNotEmpty) {
+          final statusLabel = status.replaceAll('_', ' ').toUpperCase();
+          await NotificationService().sendEmail(
+            to: custEmail,
+            subject: '$notifTitle — ${order.dealTitle}',
+            html: '''
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 560px; margin: 0 auto; background: #ffffff; border-radius: 16px; border: 1px solid #e5e7eb; overflow: hidden;">
+  <div style="background: #0F3D26; padding: 24px 28px; color: #ffffff;">
+    <div style="font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #B9F562; text-transform: uppercase;">SaverEats Order Update</div>
+    <h2 style="margin: 8px 0 0; font-size: 22px;">$notifTitle</h2>
+  </div>
+  <div style="padding: 24px 28px; color: #1f2937; line-height: 1.6;">
+    <p style="margin: 0 0 14px;">Hi ${order.customerName.isNotEmpty ? order.customerName : 'there'},</p>
+    <p style="margin: 0 0 16px;">Your meal rescue <strong>${order.dealTitle}</strong> from <strong>${order.businessName}</strong> is now <strong>$statusLabel</strong>.</p>
+    <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 14px 16px; margin-bottom: 18px;">
+      <div style="font-size: 12px; color: #166534; font-weight: 700;">COLLECTION CODE</div>
+      <div style="font-size: 22px; font-weight: 900; color: #0F3D26; letter-spacing: 1px;">${order.collectionCode}</div>
+    </div>
+    <p style="margin: 0; font-size: 13px; color: #6b7280;">Need help? Reply to this email or call/WhatsApp 059 1953 409.</p>
+  </div>
+</div>
+''',
+          );
+        }
+      } catch (e) {
+        debugPrint('Order status email failed: $e');
+      }
 
       // 2. Notify Merchant so merchant alerts & bell icon are always up to date
       final business = state.businesses.cast<BusinessProfile?>().firstWhere(
