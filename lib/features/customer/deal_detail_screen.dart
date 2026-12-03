@@ -208,11 +208,11 @@ class DealDetailScreen extends ConsumerWidget {
                                 padding: EdgeInsets.symmetric(vertical: AppSpace.lg),
                                 child: Divider(),
                               ),
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
                                   _buildMiniInfo(Icons.schedule_rounded, deal.pickupWindow, 'Pickup Window'),
-                                  const SizedBox(width: AppSpace.lg),
+                                  const SizedBox(height: AppSpace.md),
                                   _buildMiniInfo(
                                     Icons.inventory_2_rounded,
                                     lowStock ? 'Only ${deal.quantityRemaining} left' : '${deal.quantityRemaining} available',
@@ -240,13 +240,10 @@ class DealDetailScreen extends ConsumerWidget {
                           const SizedBox(height: AppSpace.x3),
                         ],
 
-                        // Description
+                        // Description — vertical stepped list of items in the pack
                         if (deal.description.trim().isNotEmpty) ...[
                           _sectionTitle("What's in the pack?"),
-                          Text(
-                            deal.description,
-                            style: const TextStyle(color: AppTheme.charcoal, fontSize: 15.5, height: 1.6, fontWeight: FontWeight.w500),
-                          ),
+                          _buildPackContentsSteps(deal.description),
                           const SizedBox(height: AppSpace.x3),
                         ],
 
@@ -390,25 +387,107 @@ class DealDetailScreen extends ConsumerWidget {
     return DsMedia(url: imageUrl.trim(), category: category);
   }
 
-  Widget _buildMiniInfo(IconData icon, String value, String label, {DsTone tone = DsTone.neutral}) {
-    return Expanded(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _buildPackContentsSteps(String description) {
+    final items = description
+        .split(RegExp(r'[\n,;•+|]+'))
+        .map((s) => s.replaceFirst(RegExp(r'^[-*•\d.)\s]+'), '').trim())
+        .where((s) => s.isNotEmpty)
+        .toList();
+
+    if (items.isEmpty) return const SizedBox.shrink();
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(AppSpace.lg),
+      decoration: BoxDecoration(
+        color: AppTheme.pureWhite,
+        borderRadius: AppRadius.rMd,
+        border: Border.all(color: AppTheme.hairline),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          DsIconBadge(icon: icon, tone: tone, size: 36),
-          const SizedBox(width: AppSpace.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(value, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: AppTheme.charcoal)),
-                const SizedBox(height: AppSpace.xxs),
-                Text(label, style: const TextStyle(color: AppTheme.mutedGrey, fontSize: 12, fontWeight: FontWeight.w600)),
-              ],
+          for (var i = 0; i < items.length; i++)
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(
+                    width: 28,
+                    child: Column(
+                      children: [
+                        Container(
+                          width: 24,
+                          height: 24,
+                          decoration: const BoxDecoration(
+                            color: AppTheme.lightGreenBg,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Center(
+                            child: Text(
+                              '${i + 1}',
+                              style: const TextStyle(
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w800,
+                                color: AppTheme.deepGreen,
+                              ),
+                            ),
+                          ),
+                        ),
+                        if (i < items.length - 1)
+                          Expanded(
+                            child: Container(
+                              width: 1.5,
+                              margin: const EdgeInsets.symmetric(vertical: 4),
+                              color: AppTheme.mintGreen,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: AppSpace.md),
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        top: 2,
+                        bottom: i < items.length - 1 ? AppSpace.md : 0,
+                      ),
+                      child: Text(
+                        items[i][0].toUpperCase() + items[i].substring(1),
+                        style: const TextStyle(
+                          color: AppTheme.charcoal,
+                          fontSize: 15,
+                          height: 1.4,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
         ],
       ),
+    );
+  }
+
+  Widget _buildMiniInfo(IconData icon, String value, String label, {DsTone tone = DsTone.neutral}) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        DsIconBadge(icon: icon, tone: tone, size: 36),
+        const SizedBox(width: AppSpace.md),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(value, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14.5, color: AppTheme.charcoal)),
+              const SizedBox(height: AppSpace.xxs),
+              Text(label, style: const TextStyle(color: AppTheme.mutedGrey, fontSize: 12, fontWeight: FontWeight.w600)),
+            ],
+          ),
+        ),
+      ],
     );
   }
 
