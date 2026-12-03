@@ -12,6 +12,7 @@ import 'welcome_screen.dart';
 import '../customer/customer_navigation.dart';
 import '../merchant/merchant_dashboard.dart';
 import '../admin/admin_dashboard.dart';
+import '../rider/rider_dashboard.dart';
 import '../../services/biometric_service.dart';
 import 'app_lock_screen.dart';
 
@@ -198,6 +199,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
       targetScreen = const AdminDashboardScreen();
     } else if (user.role == 'merchant') {
       targetScreen = const MerchantDashboardScreen();
+    } else if (user.role == 'rider') {
+      targetScreen = const RiderDashboardScreen();
     } else {
       targetScreen = const CustomerNavigation();
     }

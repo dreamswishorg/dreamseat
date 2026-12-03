@@ -9,6 +9,7 @@ import 'welcome_screen.dart';
 import '../customer/customer_navigation.dart';
 import '../merchant/merchant_dashboard.dart';
 import '../admin/admin_dashboard.dart';
+import '../rider/rider_dashboard.dart';
 
 class ResetPasswordScreen extends ConsumerStatefulWidget {
   const ResetPasswordScreen({super.key});
@@ -80,6 +81,8 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
       destination = const MerchantDashboardScreen();
     } else if (user.role == 'admin' || user.role == 'super_admin') {
       destination = const AdminDashboardScreen();
+    } else if (user.role == 'rider') {
+      destination = const RiderDashboardScreen();
     } else {
       destination = const CustomerNavigation();
     }
