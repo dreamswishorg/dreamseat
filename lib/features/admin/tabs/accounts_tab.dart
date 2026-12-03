@@ -443,7 +443,7 @@ class _TabAccountsState extends ConsumerState<TabAccounts> {
                           style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppTheme.charcoal),
                           decoration: InputDecoration(
                             labelText: "Work Email",
-                            hintText: "e.g., staff@dreameats.app",
+                            hintText: "e.g., staff@savereats.com",
                             prefixIcon: const Icon(Icons.mail_outline_rounded, size: 19, color: AppTheme.mutedGrey),
                             filled: true,
                             fillColor: AppTheme.cream,
@@ -1128,7 +1128,7 @@ class _UserDetailDrawer extends ConsumerWidget {
           _detailRow("Phone Number", currentUser.phone ?? "Not Provided", Icons.phone_rounded, onCopy: currentUser.phone != null ? () => copyText("Phone", currentUser.phone!) : null),
           _detailRow("Date Joined", DateFormat('MMM d, yyyy').format(currentUser.createdAt), Icons.calendar_today_rounded),
           _detailRow("Referral Code", currentUser.referralCode, Icons.qr_code_rounded, onCopy: () => copyText("Referral Code", currentUser.referralCode)),
-          _detailRow("DreamPoints", "${currentUser.dreamPoints} pts", Icons.eco_rounded),
+          _detailRow("SaverPoints", "${currentUser.dreamPoints} pts", Icons.eco_rounded),
           _detailRow("Wallet Balance", "GH₵ ${currentUser.referralCredit.toStringAsFixed(2)}", Icons.account_balance_wallet_rounded),
 
           if (!isSelf) ...[

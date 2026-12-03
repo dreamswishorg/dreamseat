@@ -40,7 +40,6 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
   final _suPhoneController = TextEditingController();
   final _suReferralController = TextEditingController();
   final _suPasswordController = TextEditingController();
-  final _suConfirmPasswordController = TextEditingController();
   final _suBizNameController = TextEditingController();
   final _suBizDescController = TextEditingController();
   final _suBizAddressController = TextEditingController();
@@ -52,11 +51,11 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
   String _suBizCategory = 'Restaurant Meal';
   bool _obscureSignIn = true;
   bool _obscureSignUp = true;
-  bool _obscureConfirm = true;
   bool _agreeToTerms = false;
   bool _isLoading = false;
   int _activeTab = 0;
   int _suStep = 0;
+  bool _showReferralField = false;
 
   bool _isBiometricsAvailable = false;
   bool _isBiometricsEnabled = false;
@@ -102,7 +101,6 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
     _suPhoneController.dispose();
     _suReferralController.dispose();
     _suPasswordController.dispose();
-    _suConfirmPasswordController.dispose();
     _suBizNameController.dispose();
     _suBizDescController.dispose();
     _suBizAddressController.dispose();
@@ -487,10 +485,6 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
 
   void _register() async {
     if (!_signUpKey.currentState!.validate()) return;
-    if (_suPasswordController.text != _suConfirmPasswordController.text) {
-      _showSnackBar('Passwords do not match.', isError: true);
-      return;
-    }
     if (!_agreeToTerms) {
       _showSnackBar('Please check the box to agree to our Terms of Service & Privacy Policy.', isError: true);
       return;
@@ -959,10 +953,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                 ),
                 _buildInputField(
                   controller: _suBizDescController,
-                  label: 'Store Description',
+                  label: 'Store Description (Optional)',
                   hint: 'e.g. Artisanal pastries & daily surplus packs',
                   icon: Icons.description_outlined,
-                  validator: _required('Description required'),
                 ),
               ],
             ),
@@ -1014,10 +1007,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
             title: 'Security & Terms',
             icon: Icons.shield_outlined,
             children: [
-              _pair(
-                _passwordField(label: 'Password'),
-                _confirmField(hint: 'Re-enter password'),
-              ),
+              _passwordField(label: 'Password'),
               _buildPasswordStrengthBar(),
               _buildTermsCheckbox(),
             ],
@@ -1042,27 +1032,83 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
 
   Widget _buildRoleSelectorBar({required bool compact}) {
     const roles = [
-      (id: 'customer', title: 'Customer', icon: Icons.shopping_bag_outlined, perk: 'Rescue meals at up to 70% off near you.'),
-      (id: 'merchant', title: 'Merchant Partner', icon: Icons.storefront_outlined, perk: 'Turn daily surplus into revenue.'),
-      (id: 'rider', title: 'Courier / Rider Partner', icon: Icons.two_wheeler_rounded, perk: 'Flexible earnings delivering rescued meals.'),
+      (id: 'customer', short: 'Customer', icon: Icons.shopping_bag_outlined, perk: 'Rescue surplus meals at up to 70% off near you.'),
+      (id: 'merchant', short: 'Merchant', icon: Icons.storefront_outlined, perk: 'Turn daily surplus food into steady revenue.'),
+      (id: 'rider', short: 'Rider', icon: Icons.two_wheeler_rounded, perk: 'Earn flexibly delivering rescued meals.'),
     ];
+    final selected = roles.firstWhere((r) => r.id == _suRole, orElse: () => roles.first);
+    final duration = MediaQuery.disableAnimationsOf(context) ? Duration.zero : AppMotion.base;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (var i = 0; i < roles.length; i++) ...[
-          if (i > 0) const SizedBox(height: AppSpace.sm),
-          DsChoiceTile(
-            icon: roles[i].icon,
-            title: roles[i].title,
-            subtitle: roles[i].perk,
-            selected: _suRole == roles[i].id,
-            compact: compact,
-            onTap: () => setState(() {
-              _suRole = roles[i].id;
-              _suStep = 0;
-            }),
+        Container(
+          padding: const EdgeInsets.all(4),
+          decoration: BoxDecoration(
+            color: AppTheme.lightGrey,
+            borderRadius: AppRadius.rMd,
+            border: Border.all(color: AppTheme.hairline),
           ),
-        ],
+          child: Row(
+            children: [
+              for (final role in roles)
+                Expanded(
+                  child: GestureDetector(
+                    onTap: _isLoading
+                        ? null
+                        : () => setState(() {
+                              _suRole = role.id;
+                              _suStep = 0;
+                            }),
+                    child: AnimatedContainer(
+                      duration: duration,
+                      curve: Curves.easeOutCubic,
+                      padding: EdgeInsets.symmetric(
+                        vertical: compact ? 9 : 11,
+                        horizontal: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: _suRole == role.id ? AppTheme.deepGreen : Colors.transparent,
+                        borderRadius: AppRadius.rSm,
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            role.icon,
+                            size: 16,
+                            color: _suRole == role.id ? AppTheme.limeAccent : AppTheme.mutedGrey,
+                          ),
+                          const SizedBox(width: 5),
+                          Flexible(
+                            child: Text(
+                              role.short,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w800,
+                                color: _suRole == role.id ? AppTheme.pureWhite : AppTheme.charcoal,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          selected.perk,
+          style: const TextStyle(
+            fontSize: 12.5,
+            color: AppTheme.mutedGrey,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
       ],
     );
   }
@@ -1205,38 +1251,25 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
     return null;
   }
 
-  Widget _passwordField({String label = 'Create Password', String hint = 'Min. 6 characters'}) {
+  Widget _passwordField({
+    String label = 'Create Password',
+    String hint = 'Min. 6 characters',
+    TextInputAction textInputAction = TextInputAction.done,
+    ValueChanged<String>? onSubmitted,
+  }) {
     return _buildInputField(
       controller: _suPasswordController,
       label: label,
       hint: hint,
       icon: Icons.lock_outline_rounded,
       obscureText: _obscureSignUp,
+      textInputAction: textInputAction,
+      onSubmitted: onSubmitted,
       suffixIcon: DsObscureToggle(
         obscured: _obscureSignUp,
         onToggle: () => setState(() => _obscureSignUp = !_obscureSignUp),
       ),
       validator: (v) => (v == null || v.length < 6) ? 'At least 6 characters' : null,
-      autofillHints: const [],
-    );
-  }
-
-  Widget _confirmField({String hint = 'Re-enter your password'}) {
-    return _buildInputField(
-      controller: _suConfirmPasswordController,
-      label: 'Confirm Password',
-      hint: hint,
-      icon: Icons.lock_outline_rounded,
-      obscureText: _obscureConfirm,
-      suffixIcon: DsObscureToggle(
-        obscured: _obscureConfirm,
-        onToggle: () => setState(() => _obscureConfirm = !_obscureConfirm),
-      ),
-      validator: (v) {
-        if (v == null || v.isEmpty) return 'Please confirm your password';
-        if (v != _suPasswordController.text) return 'Passwords do not match';
-        return null;
-      },
       autofillHints: const [],
     );
   }
@@ -1412,7 +1445,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
   String _registerStepLabel() {
     switch (_suRole) {
       case 'merchant':
-        return _suStep == 0 ? 'Account security' : 'Store setup';
+        return _suStep == 0 ? 'Contact info' : 'Store & security';
       case 'rider':
         return _suStep == 0 ? 'Rider info' : 'Vehicle & security';
       default:
@@ -1545,6 +1578,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                 label: 'Full Name',
                 hint: 'Enter your full name',
                 icon: Icons.person_outline_rounded,
+                textInputAction: TextInputAction.next,
                 validator: _required('Name is required'),
               ),
               _buildInputField(
@@ -1553,6 +1587,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                 hint: 'you@example.com',
                 icon: Icons.email_outlined,
                 keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.next,
                 validator: _emailValidator,
               ),
               _buildInputField(
@@ -1561,15 +1596,37 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                 hint: '0245678901',
                 icon: Icons.phone_android_rounded,
                 keyboardType: TextInputType.phone,
+                textInputAction: TextInputAction.done,
+                onSubmitted: (_) {
+                  if (!_isLoading) _nextStep();
+                },
                 inputFormatters: [
                   FilteringTextInputFormatter.digitsOnly,
                   LengthLimitingTextInputFormatter(10),
                 ],
                 validator: _phoneValidator,
               ),
-              _referralField(),
+              if (_showReferralField || _suReferralController.text.isNotEmpty)
+                _referralField()
+              else
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    onPressed: () => setState(() => _showReferralField = true),
+                    icon: const Icon(Icons.card_giftcard_rounded, size: 16),
+                    label: const Text(
+                      'Have a referral code?',
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                    ),
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                      minimumSize: Size.zero,
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                  ),
+                ),
             ]
-          : [_passwordField(), _confirmField(), _buildPasswordStrengthBar(), _buildTermsCheckbox()];
+          : [_passwordField(), _buildPasswordStrengthBar(), _buildTermsCheckbox()];
     } else if (_suRole == 'merchant') {
       fields = _suStep == 0
           ? [
@@ -1578,6 +1635,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                 label: 'Manager Full Name',
                 hint: 'Enter your full name',
                 icon: Icons.person_outline_rounded,
+                textInputAction: TextInputAction.next,
                 validator: _required('Name is required'),
               ),
               _buildInputField(
@@ -1586,6 +1644,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                 hint: 'store@example.com',
                 icon: Icons.email_outlined,
                 keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.next,
                 validator: _emailValidator,
               ),
               _buildInputField(
@@ -1594,15 +1653,16 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                 hint: '0245678901',
                 icon: Icons.phone_android_rounded,
                 keyboardType: TextInputType.phone,
+                textInputAction: TextInputAction.done,
+                onSubmitted: (_) {
+                  if (!_isLoading) _nextStep();
+                },
                 inputFormatters: [
                   FilteringTextInputFormatter.digitsOnly,
                   LengthLimitingTextInputFormatter(10),
                 ],
                 validator: _phoneValidator,
               ),
-              _passwordField(),
-              _confirmField(),
-              _buildPasswordStrengthBar(),
             ]
           : [
               _buildInputField(
@@ -1610,24 +1670,20 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                 label: 'Business Name',
                 hint: 'Your restaurant or bakery name',
                 icon: Icons.business_outlined,
+                textInputAction: TextInputAction.next,
                 validator: _required('Business name is required'),
               ),
-              _buildInputField(
-                controller: _suBizDescController,
-                label: 'Short Description',
-                hint: 'What kind of delicious food do you offer?',
-                icon: Icons.description_outlined,
-                maxLines: 2,
-                validator: _required('Please describe your business'),
-              ),
+              _categoryField(),
               _buildInputField(
                 controller: _suBizAddressController,
                 label: 'Physical Address / Landmark',
-                hint: 'e.g., 12 Main Street',
+                hint: 'e.g., 12 Main Street, Osu',
                 icon: Icons.location_on_outlined,
+                textInputAction: TextInputAction.next,
                 validator: _required('Address is required'),
               ),
-              _categoryField(),
+              _passwordField(),
+              _buildPasswordStrengthBar(),
               _buildTermsCheckbox(),
             ];
     } else {
@@ -1638,6 +1694,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                 label: 'Full Legal Name',
                 hint: 'As on your Ghana Card / ID',
                 icon: Icons.person_outline_rounded,
+                textInputAction: TextInputAction.next,
                 validator: _required('Name is required'),
               ),
               _buildInputField(
@@ -1646,6 +1703,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                 hint: 'rider@example.com',
                 icon: Icons.email_outlined,
                 keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.next,
                 validator: _emailValidator,
               ),
               _buildInputField(
@@ -1654,6 +1712,10 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                 hint: '0245678901',
                 icon: Icons.phone_android_rounded,
                 keyboardType: TextInputType.phone,
+                textInputAction: TextInputAction.done,
+                onSubmitted: (_) {
+                  if (!_isLoading) _nextStep();
+                },
                 inputFormatters: [
                   FilteringTextInputFormatter.digitsOnly,
                   LengthLimitingTextInputFormatter(10),
@@ -1676,6 +1738,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                 hint: 'e.g. GHA-123456789-0',
                 icon: Icons.credit_card_outlined,
                 textCapitalization: TextCapitalization.characters,
+                textInputAction: TextInputAction.next,
                 validator: _required('Ghana Card Number is required'),
               ),
               _buildInputField(
@@ -1686,12 +1749,12 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                 hint: 'e.g. DL-12345678',
                 icon: Icons.badge_outlined,
                 textCapitalization: TextCapitalization.characters,
+                textInputAction: TextInputAction.next,
                 validator: _suVehicleType == 'Bicycle'
                     ? null
                     : _required("Driver's License Number is required"),
               ),
               _passwordField(),
-              _confirmField(),
               _buildPasswordStrengthBar(),
               _buildTermsCheckbox(),
             ];
@@ -1703,32 +1766,37 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
   }
 
   Widget _buildTermsCheckbox() {
-    const body = TextStyle(fontSize: 13, color: AppTheme.charcoal, height: 1.4);
+    const body = TextStyle(fontSize: 12.5, color: AppTheme.charcoal, height: 1.4);
     const link = TextStyle(
-      fontSize: 13,
+      fontSize: 12.5,
       fontWeight: FontWeight.w800,
       color: AppTheme.primaryGreen,
       decoration: TextDecoration.underline,
     );
-    return AnimatedContainer(
-      duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : AppMotion.base,
-      padding: const EdgeInsets.symmetric(horizontal: AppSpace.sm, vertical: AppSpace.xs),
-      decoration: BoxDecoration(
-        color: _agreeToTerms ? AppTheme.lightGreenBg : AppTheme.lightGrey,
-        borderRadius: AppRadius.rMd,
-        border: Border.all(color: _agreeToTerms ? AppTheme.primaryGreen : AppTheme.hairline, width: 1.5),
-      ),
-      child: Row(
-        children: [
-          Checkbox(
-            value: _agreeToTerms,
-            semanticLabel: 'I agree to the Terms of Service and Privacy Policy',
-            onChanged: (val) => setState(() => _agreeToTerms = val ?? false),
-          ),
-          Expanded(
-            child: _legalLinks(body: body, link: link),
-          ),
-        ],
+    return InkWell(
+      onTap: () => setState(() => _agreeToTerms = !_agreeToTerms),
+      borderRadius: AppRadius.rSm,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SizedBox(
+              width: 24,
+              height: 24,
+              child: Checkbox(
+                value: _agreeToTerms,
+                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                semanticLabel: 'I agree to the Terms of Service and Privacy Policy',
+                onChanged: (val) => setState(() => _agreeToTerms = val ?? false),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: _legalLinks(body: body, link: link),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -1744,6 +1812,8 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
     required String hint,
     required IconData icon,
     TextInputType keyboardType = TextInputType.text,
+    TextInputAction? textInputAction,
+    ValueChanged<String>? onSubmitted,
     bool obscureText = false,
     Widget? suffixIcon,
     String? prefixText,
@@ -1759,6 +1829,8 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
       hint: hint,
       icon: icon,
       keyboardType: keyboardType,
+      textInputAction: textInputAction,
+      onSubmitted: onSubmitted,
       obscureText: obscureText,
       suffix: suffixIcon,
       prefixText: prefixText,

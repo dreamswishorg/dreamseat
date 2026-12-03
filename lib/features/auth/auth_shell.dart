@@ -346,11 +346,11 @@ class AuthShell extends StatelessWidget {
 /// Centered icon + title + subtitle used at the top of single-purpose auth
 /// cards (forgot password, reset password, their success states).
 class AuthStatusHeader extends StatelessWidget {
-  final IconData icon;
+  final IconData? icon;
   final String title;
   final String subtitle;
 
-  const AuthStatusHeader({super.key, required this.icon, required this.title, required this.subtitle});
+  const AuthStatusHeader({super.key, this.icon, required this.title, required this.subtitle});
 
   @override
   Widget build(BuildContext context) {
@@ -358,8 +358,10 @@ class AuthStatusHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Center(child: DsIconBadge(icon: icon, size: 72)),
-        const SizedBox(height: AppSpace.xl),
+        if (icon != null) ...[
+          Center(child: DsIconBadge(icon: icon!, size: 72)),
+          const SizedBox(height: AppSpace.xl),
+        ],
         Semantics(
           header: true,
           child: Text(title, textAlign: TextAlign.center, style: text.headlineLarge),

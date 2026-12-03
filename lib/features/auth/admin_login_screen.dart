@@ -82,7 +82,7 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
             DsTextField(
               controller: _emailCtrl,
               label: 'Email Address',
-              hint: 'e.g. admin@dreameats.com',
+              hint: 'e.g. admin@savereats.com',
               icon: Icons.email_outlined,
               keyboardType: TextInputType.emailAddress,
               textInputAction: TextInputAction.next,

@@ -221,8 +221,8 @@ class TermsOfServiceScreen extends StatelessWidget {
                 ),
                 _buildLegalCard(
                   number: "05",
-                  title: "DreamPoints, Rewards & Referrals",
-                  body: "DreamPoints earned from food rescues and referral bonuses carry no cash surrender value and cannot be transferred outside the application. Points may be redeemed for meal discounts, free partner bags, and platform vouchers.",
+                  title: "SaverPoints, Rewards & Referrals",
+                  body: "SaverPoints earned from food rescues and referral bonuses carry no cash surrender value and cannot be transferred outside the application. Points may be redeemed for meal discounts, free partner bags, and platform vouchers.",
                   isDark: isDark,
                   borderColor: borderColor,
                   primaryText: primaryText,
@@ -444,7 +444,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                 _buildLegalCard(
                   number: "01",
                   title: "Personal Information We Collect",
-                  body: "We collect information you provide directly, such as your full name, email address, and phone number when registering. When ordering, we collect order selections and preferred pickup times. For merchant partners, we collect store registration names, business locations, and verification documents.",
+                  body: "We collect information you provide directly, such as your full name, email address, and phone number when registering. When ordering, we collect order selections and preferred pickup times. For merchant partners, we collect store registration names, business locations, and verification documents. For courier/rider partners, we collect vehicle type, Ghana Card number, and Driver's License number (where applicable) strictly for identity and safety verification.",
                   isDark: isDark,
                   borderColor: borderColor,
                   primaryText: primaryText,
@@ -479,8 +479,8 @@ class PrivacyPolicyScreen extends StatelessWidget {
                 ),
                 _buildLegalCard(
                   number: "05",
-                  title: "Account Control & Permanent Deletion (App Store 5.1.1)",
-                  body: "You maintain complete ownership of your data. You can export your order history, modify your profile, or delete your account permanently directly within the app under Settings > Privacy > Delete Account. Upon deletion, all associated authentication records and personal profiles are purged immediately.",
+                  title: "Account Control & Permanent Deletion",
+                  body: "You maintain complete ownership of your data. You can update your profile or permanently delete your account directly inside the app under Profile > Settings > Delete Account, or online at https://savereats.com/delete-account.html. Upon deletion, all associated authentication records and personal profiles are purged permanently.",
                   isDark: isDark,
                   borderColor: borderColor,
                   primaryText: primaryText,

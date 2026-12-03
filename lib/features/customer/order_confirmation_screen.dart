@@ -63,7 +63,7 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen>
       case 'card':
         return 'Card Payment';
       case 'dream_points':
-        return 'DreamPoints';
+        return 'SaverPoints';
       default:
         return raw
             .split('_')

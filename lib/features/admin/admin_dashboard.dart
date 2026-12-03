@@ -409,7 +409,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              state.currentUser?.email ?? 'admin@dreameats.com',
+                              state.currentUser?.email ?? 'admin@savereats.com',
                               style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w500,

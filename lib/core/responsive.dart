@@ -1,7 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
-/// Comprehensive responsive utilities and wrappers for DreamEats.
+/// Comprehensive responsive utilities and wrappers for SaverEats.
 /// Ensures optimal viewing experience across mobile devices, tablets,
 /// desktop browsers, and device emulators.
 class Responsive {

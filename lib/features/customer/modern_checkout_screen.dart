@@ -692,7 +692,7 @@ class _ModernCheckoutScreenState extends ConsumerState<ModernCheckoutScreen> {
   }) async {
     final stateVal = ref.read(appStateProvider);
     final user = stateVal.currentUser;
-    final email = user?.email ?? 'customer@dreameats.com.gh';
+    final email = user?.email ?? 'customer@savereats.com';
     final refCode = 'DE-${DateTime.now().millisecondsSinceEpoch}';
 
     String providerCode = 'mtn';
@@ -981,7 +981,7 @@ class _ModernCheckoutScreenState extends ConsumerState<ModernCheckoutScreen> {
 
     final stateVal = ref.read(appStateProvider);
     final user = stateVal.currentUser;
-    final email = user?.email ?? 'customer@dreameats.com.gh';
+    final email = user?.email ?? 'customer@savereats.com';
     final refCode = 'DE-${DateTime.now().millisecondsSinceEpoch}';
 
     // ── 1. CASH ON PICKUP ──────────────────────────────────────────────────

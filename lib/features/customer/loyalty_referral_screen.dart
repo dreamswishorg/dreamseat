@@ -37,7 +37,7 @@ class _LoyaltyReferralScreenState extends ConsumerState<LoyaltyReferralScreen> w
       final success = await ref.read(appStateProvider.notifier).applyReferral(_codeController.text);
       if (!mounted) return;
       if (success) {
-        AppToast.success(context, 'Success! Referral credit added to your account + 50 DreamPoints!');
+        AppToast.success(context, 'Success! Referral credit added to your account + 50 SaverPoints!');
         _codeController.clear();
       } else {
         AppToast.error(context, 'Invalid or already redeemed referral code.');
@@ -80,7 +80,7 @@ class _LoyaltyReferralScreenState extends ConsumerState<LoyaltyReferralScreen> w
     try {
       await notifier.createSupportTicket(
         subject: 'Reward claim: $rewardName',
-        message: 'I redeemed $pointsCost DreamPoints for "$rewardName". Please arrange my reward.',
+        message: 'I redeemed $pointsCost SaverPoints for "$rewardName". Please arrange my reward.',
       );
     } catch (_) {
       ticketOpened = false;
@@ -317,7 +317,7 @@ class _LoyaltyReferralScreenState extends ConsumerState<LoyaltyReferralScreen> w
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Your DreamPoints',
+            'Your SaverPoints',
             style: TextStyle(color: AppTheme.mintGreen, fontSize: 14, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: AppSpace.xs),
@@ -346,7 +346,7 @@ class _LoyaltyReferralScreenState extends ConsumerState<LoyaltyReferralScreen> w
                 SizedBox(width: AppSpace.md),
                 Expanded(
                   child: Text(
-                    'Earn 10 DreamPoints for every GHS 1.00 you spend. Points are added once you collect your order.',
+                    'Earn 10 SaverPoints for every GHS 1.00 you spend. Points are added once you collect your order.',
                     style: TextStyle(color: AppTheme.pureWhite, fontSize: 13.5, fontWeight: FontWeight.w600, height: 1.35),
                   ),
                 ),
@@ -369,7 +369,7 @@ class _LoyaltyReferralScreenState extends ConsumerState<LoyaltyReferralScreen> w
             style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppTheme.charcoal, letterSpacing: -0.3),
           ),
           const SizedBox(height: AppSpace.lg),
-          _buildPerkRow(Icons.bolt_rounded, 'Fast Points Earning', '10 DreamPoints for every GHS 1.00 spent'),
+          _buildPerkRow(Icons.bolt_rounded, 'Fast Points Earning', '10 SaverPoints for every GHS 1.00 spent'),
           const SizedBox(height: AppSpace.md),
           _buildPerkRow(Icons.card_giftcard_rounded, 'Instant Food Vouchers', 'Redeem instant discounts at local restaurants'),
           const SizedBox(height: AppSpace.md),

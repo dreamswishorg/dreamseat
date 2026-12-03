@@ -20,7 +20,7 @@ enum MTab { home, orders, listings, verify, financials, impact, shop, reviews, s
 /// Tabs surfaced in the merchant shell navigation, in display order.
 const List<MTab> kMerchantNavTabs = [MTab.home, MTab.orders, MTab.listings, MTab.verify, MTab.shop];
 
-/// Design tokens and building blocks for the DreamEats merchant portal.
+/// Design tokens and building blocks for the SaverEats merchant portal.
 /// Every value is sourced from the customer portal theme (AppTheme).
 class MK {
   MK._();

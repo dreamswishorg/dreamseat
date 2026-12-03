@@ -87,7 +87,6 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const AuthStatusHeader(
-            icon: Icons.lock_reset_rounded,
             title: 'Forgot Password?',
             subtitle:
                 'Enter the email address associated with your account and we\'ll send you instructions to reset your password.',

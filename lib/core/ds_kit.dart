@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import '../models/models.dart';
 import 'theme.dart';
 
-/// DreamEats shared customer kit.
+/// SaverEats shared customer kit.
 ///
 /// Every piece reads its values from [AppTheme], [AppSpace], [AppRadius] and
 /// [AppMotion] — no raw colours or one-off radii — so a change to the theme

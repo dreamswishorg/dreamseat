@@ -1,5 +1,5 @@
 /**
- * DreamEats Liquid Glass JS Engine
+ * SaverEats Liquid Glass JS Engine
  * High-performance interactive liquid glass refraction & ambient fluid orbs.
  * Renders behind Flutter Web to create a stunning glassmorphic visual experience.
  */
