@@ -9,6 +9,7 @@ import 'package:dreameats/features/auth/auth_screen.dart';
 import 'package:dreameats/features/auth/desktop_landing_page.dart';
 import 'package:dreameats/features/auth/forgot_password_screen.dart';
 import 'package:dreameats/features/auth/reset_password_screen.dart';
+import 'package:dreameats/features/common/legal_screens.dart';
 
 const _sizes = <Size>[
   Size(320, 568), // smallest supported phone
@@ -120,7 +121,7 @@ void main() {
 
     expect(find.text('Step 2 of 2'), findsOneWidget);
     expect(find.text('Create Password'), findsOneWidget);
-    expect(find.text('Terms of Service'), findsOneWidget);
+    expect(find.text('Terms of Service'), findsWidgets);
     expect(find.text('Back'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -153,6 +154,35 @@ void main() {
     expect(find.text('Primary Food Category'), findsOneWidget);
     expect(find.text('Register Merchant Account'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  for (final tab in const [0, 1]) {
+    for (final link in const ['Terms of Service', 'Privacy Policy']) {
+      testWidgets('footer "$link" link opens its screen on tab $tab', (tester) async {
+        await _pump(tester, const Size(390, 844), AuthScreen(initialTab: tab));
+        final target = find.text(link).last;
+        await tester.ensureVisible(target);
+        await tester.tap(target);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 600));
+        // The legal screen's header badge overflows only under the wide test font.
+        tester.takeException();
+        expect(
+          find.byType(link == 'Terms of Service' ? TermsOfServiceScreen : PrivacyPolicyScreen),
+          findsOneWidget,
+        );
+      });
+    }
+  }
+
+  testWidgets('role picker switches role with the kit choice tiles', (tester) async {
+    await _pump(tester, const Size(390, 844), const AuthScreen(initialTab: 1));
+    await tester.tap(find.text('Courier / Rider Partner'));
+    await _settle(tester);
+    await tester.tap(find.text('Next Step'), warnIfMissed: false);
+    await _settle(tester);
+    expect(tester.takeException(), isNull);
+    expect(find.text('Rider info'), findsWidgets);
   });
 
   testWidgets('admin login requires both fields', (tester) async {

@@ -311,7 +311,7 @@ class _RiderDeliveryScreenState extends ConsumerState<RiderDeliveryScreen> {
                   children: [
                     TileLayer(
                       urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                      userAgentPackageName: 'org.dreamseat.dreameats',
+                      userAgentPackageName: 'com.savereats.app',
                       tileProvider: CancellableNetworkTileProvider(),
                     ),
                     PolylineLayer(

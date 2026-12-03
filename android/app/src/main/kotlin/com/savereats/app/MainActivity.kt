@@ -1,4 +1,4 @@
-package com.dreameats.dreameats
+package com.savereats.app
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 

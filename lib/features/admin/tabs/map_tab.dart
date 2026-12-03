@@ -57,7 +57,7 @@ class _TabMapState extends ConsumerState<TabMap> {
               TileLayer(
                 urlTemplate: 'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
                 subdomains: const ['0', '1', '2', '3'],
-                userAgentPackageName: 'com.dreameats.dreameats',
+                userAgentPackageName: 'com.savereats.app',
                 tileProvider: CancellableNetworkTileProvider(),
                 maxZoom: 19,
               ),

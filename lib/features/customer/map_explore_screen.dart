@@ -83,7 +83,7 @@ class _MapExploreScreenState extends ConsumerState<MapExploreScreen> {
               TileLayer(
                 urlTemplate: 'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
                 subdomains: const ['0', '1', '2', '3'],
-                userAgentPackageName: 'com.dreameats.dreameats',
+                userAgentPackageName: 'com.savereats.app',
                 tileProvider: CancellableNetworkTileProvider(),
               ),
               MarkerLayer(

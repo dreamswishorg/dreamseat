@@ -56,7 +56,7 @@ class DefaultFirebaseOptions {
 
   // ─── iOS ─────────────────────────────────────────────────────────────────
   // App ID: 1:194348582720:ios:e7e3fa6326448c007adca5
-  // Bundle ID: com.dreameats.dreameats
+  // Bundle ID: com.savereats.app
   // GoogleService-Info.plist auto-generated at ios/Runner/GoogleService-Info.plist
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyCnr9pfyEjIlKz5jQpe5NNy-OAPcEvYM3M',
@@ -64,6 +64,6 @@ class DefaultFirebaseOptions {
     messagingSenderId: '194348582720',
     projectId: 'dreamseat-75ed1',
     storageBucket: 'dreamseat-75ed1.firebasestorage.app',
-    iosBundleId: 'com.dreameats.dreameats',
+    iosBundleId: 'com.savereats.app',
   );
 }
