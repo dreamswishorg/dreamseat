@@ -75,13 +75,16 @@ serve(async (req) => {
       );
     }
 
-    const actionLink = data?.properties?.action_link;
-    if (!actionLink) {
+    const hashedToken = data?.properties?.hashed_token;
+    if (!hashedToken) {
       return new Response(
         JSON.stringify({ success: false, error: "Failed to create recovery link." }),
         { status: 500, headers: { ...CORS_HEADERS, "Content-Type": "application/json" } }
       );
     }
+
+    // 100% SaverEats-branded URL (no supabase.co link anywhere in the email)
+    const resetUrl = `https://savereats.com/reset-password.html?token_hash=${encodeURIComponent(hashedToken)}&type=recovery`;
 
     const transporter = nodemailer.createTransport({
       host: SMTP_HOST,
@@ -104,13 +107,13 @@ serve(async (req) => {
     </div>
     <div style="padding:32px;color:#1F2937;line-height:1.6;">
       <p style="margin:0 0 16px;font-size:15px;">We received a request to reset the password for your SaverEats account (<strong>${cleanEmail}</strong>).</p>
-      <p style="margin:0 0 24px;font-size:15px;">Tap the button below to choose a new password:</p>
+      <p style="margin:0 0 24px;font-size:15px;">Click the button below to choose a new password on savereats.com:</p>
       <div style="text-align:center;margin:28px 0;">
-        <a href="${actionLink}" style="display:inline-block;background:#1A7A42;color:#FFFFFF;text-decoration:none;font-weight:800;font-size:15px;padding:14px 30px;border-radius:12px;">Reset Password</a>
+        <a href="${resetUrl}" style="display:inline-block;background:#1A7A42;color:#FFFFFF;text-decoration:none;font-weight:800;font-size:15px;padding:14px 30px;border-radius:12px;">Reset Password</a>
       </div>
-      <p style="margin:0 0 10px;font-size:12.5px;color:#6B7280;">If the button doesn't work, copy and paste this link into your browser:</p>
-      <p style="margin:0 0 20px;font-size:12px;word-break:break-all;color:#1A7A42;">${actionLink}</p>
-      <p style="margin:0;font-size:12.5px;color:#6B7280;">If you didn't request this, you can safely ignore this email. Need help? Contact <a href="mailto:hello@savereats.com" style="color:#1A7A42;">hello@savereats.com</a> or call/WhatsApp 059 1953 409.</p>
+      <p style="margin:0 0 8px;font-size:12.5px;color:#6B7280;">Or open this link in your browser:</p>
+      <p style="margin:0 0 20px;font-size:12px;word-break:break-all;"><a href="${resetUrl}" style="color:#1A7A42;">${resetUrl}</a></p>
+      <p style="margin:0;font-size:12.5px;color:#6B7280;">If you didn't request this, you can safely ignore this email. Need help? Reply to this email or call/WhatsApp 059 1953 409.</p>
     </div>
   </div>
 </body>
@@ -118,10 +121,11 @@ serve(async (req) => {
 
     const info = await transporter.sendMail({
       from: `"${FROM_NAME}" <${SMTP_USER}>`,
+      replyTo: SMTP_USER,
       to: cleanEmail,
       subject: "Reset your SaverEats password",
       html,
-      text: `Reset your SaverEats password by opening this link:\n\n${actionLink}\n\nIf you didn't request this, you can safely ignore this email.`,
+      text: `Reset your SaverEats password by opening this link:\n\n${resetUrl}\n\nIf you didn't request this, you can safely ignore this email.\n\nSaverEats Ghana — https://savereats.com`,
     });
 
     console.log(`Password reset email sent via Hostinger SMTP to ${cleanEmail} (${info.messageId})`);
