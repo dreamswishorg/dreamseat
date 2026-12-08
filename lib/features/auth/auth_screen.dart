@@ -734,7 +734,8 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
         AuthBenefit(Icons.verified_outlined, 'Verified fresh food', 'Safe, instant QR-code pickups'),
         AuthBenefit(Icons.storefront_outlined, 'Local partners', 'Restaurants, bakeries and grocers near you'),
       ],
-      footer: _footerNote(),
+      // Hide footer Terms when the Create Account Terms checkbox is already visible
+      footer: (_activeTab == 0 || (!wide && _suStep == 0)) ? _footerNote() : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
